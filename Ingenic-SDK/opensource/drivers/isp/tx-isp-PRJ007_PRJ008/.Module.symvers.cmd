@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/Module.symvers := sed 's/ko$$/o/' /home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/modules.order | scripts/mod/modpost   -E  -o /home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/Module.symvers -e -i Module.symvers   -T -

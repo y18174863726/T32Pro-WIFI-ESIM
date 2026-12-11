@@ -1,0 +1,5 @@
+# wpa_and_hostpad
+
+包含 hostapd、wpa_supplicant、libnl 和 openssl 子目录，构建入口为 `build.sh`。
+
+许可证：目录下组件许可证不同；hostapd/wpa_supplicant 为 BSD-3-Clause，libnl 为 LGPL-2.1，openssl 为 Apache-2.0/OpenSSL 许可。

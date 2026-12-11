@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc4053/sensor_gc4053_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc4053/sensor_gc4053_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc4053/PRJ009/gc4053.o 

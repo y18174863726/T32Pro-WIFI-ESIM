@@ -1,0 +1,7 @@
+VERSION=2.0.0
+1. Add T32/T33 consistency compatibility and remove PRJ007 related configurations in tag_generator_PRJ007.c
+2. With different chip types, the build scripts are distinguished as build_tag_PRJ007.sh and build_tag_PRJ008.sh, enabling customers to compile with clearer context-specific configurations.
+3. The following files are affected in this update:
+	a. ./sensor_init_setting/Makefile
+	b. ./configure
+	b. ./tag_generator/ (To enable support for different chip models, the user must update all files of tag_generator.)

@@ -1,0 +1,23 @@
+
+choice
+	prompt "Chip type"
+	depends on SOC_PRJ009
+	default CHIP_PRJ009
+
+config CHIP_PRJ009
+	bool "chip-PRJ009"
+	#TRACEPOINTS are enabled for ISVP and disabled for Zeratul. Differentiate using board-level files.
+	#select TRACEPOINTS
+	select SYS_SUPPORTS_HIGHMEM
+	select GENERIC_CLOCKEVENTS_BROADCAST
+
+endchoice
+
+config KERNEL_3_10
+	depends on SOC_PRJ009
+	bool "kernel3.10 version"
+	default y
+
+if CHIP_PRJ009
+source "arch/mips/xburst/soc-PRJ009/chip-PRJ009/Kconfig"
+endif

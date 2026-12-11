@@ -1,0 +1,105 @@
+#!/bin/sh
+
+#bootup_timer start >> /tmp/bootup_time
+
+# Set Global Environment
+export PATH=/system/bin:/bin:/sbin:/usr/bin:/usr/sbin
+export LD_LIBRARY_PATH=/system/lib:/usr/lib
+
+# Set transfer mode with MCU Environment (IIC or UART)
+export TRANSFER_MODE=
+
+# Set Product mode with camera Environment (SUIT or SINGLE)
+export PRODUCT_MODE=
+
+# Set callback script path Environment (default /usr/bin/shutdown.sh)
+export CALLBACK_SCRIPT=
+
+# Set Sensor Environment
+export SENSOR=
+
+# Set SOC Type Environment
+export SOC_TYPE=
+
+# Set FLASH Type Environment
+export FLASH_TYPE=
+
+bootup_timer prog_run >> /tmp/bootup_time
+
+#imp_sync_server &
+echo "" >> /etc/profile
+echo "# Set transfer mode ENV" >> /etc/profile
+echo "export TRANSFER_MODE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set product mode ENV" >> /etc/profile
+echo "export PRODUCT_MODE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set callback script path Environment (default /usr/bin/shutdown.sh)" >> /etc/profile
+echo "export CALLBACK_SCRIPT=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set Sensor Environment" >> /etc/profile
+echo "export SENSOR=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set SOC Type Environment" >> /etc/profile
+echo "export SOC_TYPE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set FLASH Type Environment" >> /etc/profile
+echo "export FLASH_TYPE=" >> /etc/profile
+
+hostname -F /etc/hostname
+
+# Set mdev
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+/sbin/mdev -s #&& echo "mdev is ok......"
+
+# networking
+ifconfig lo up &
+
+# mount jffs2 rw partition
+insmod_sfc
+if [ ${FLASH_TYPE} = NOR ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	mount -t jffs2 /dev/mtdblock6 /config
+
+	# Format config patition if it is invalid
+	if [ ! -f /config/.tag ]; then
+		echo "Format config partition..."
+		umount -f /config
+		flash_eraseall /dev/mtd6
+		mount -t jffs2 /dev/mtdblock6 /config
+		cd /config
+		cp -r /config_bak/* .
+		touch .tag
+		cd /
+		echo "Done"
+	fi
+else
+	mount -t ubifs /dev/ubi1_0 /config
+fi
+
+if [ ${FLASH_TYPE} = NOR ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	mount -t squashfs /dev/mtdblock5 /system
+else
+	mount -t ubifs /dev/ubi0_0 /system -r
+fi
+if [ $? -ne 0 ]; then
+    echo "mount system failed"
+    #recovery
+fi
+
+#/system/bin/sample-sdk-Encoder-video &
+
+echo 100 > /proc/sys/vm/swappiness
+echo 16777216 > /sys/block/zram0/disksize
+mkswap /dev/zram0
+swapon /dev/zram0
+
+telnetd
+
+bootup_timer all_done >> /tmp/bootup_time
+
+

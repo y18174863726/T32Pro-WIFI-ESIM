@@ -1,0 +1,74 @@
+1. sample-AutoIR.c 根据AWB RGB之间变化趋势和AE稳定性做IRCUT切换
+2. sample-AutoZoom.c 提供自动变焦示例
+3. sample-ISP-flip.c 提供ISP 镜像翻转示例
+4. sample-ISP-InternalChn.c 提供ISP内部bypass示例
+5. sample-ISP-SetFPS.c  提供设置帧率示例
+6. sample-Soft-photosensitive.c 提供AWB RGB之间变化趋势和AE稳定性做IRCUT切换的示例
+7. sample-Encoder-online-ldc-video.c  提供T32/T33/T32Pro在线模式LDC、I2D、HLDC示例
+8. sample-Encoder-offline-ldc-video.c  提供T33离线模式LDC、I2D示例
+
+[cn]
+1. sample-AutoIR.c
+程序说明：该程序实现根据AWB RGB之间变化趋势和AE稳定性做IRCUT切换。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264码流文件。
+
+2. sample-AutoZoom.c
+程序说明：该程序实现自动变焦示例。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H2644/H265码流文件。
+
+3. sample-ISP-flip.c
+程序说明：该程序实现ISP镜像翻转示例；直通下需要sensor驱动支持镜像翻转。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264码流文件。
+
+4. sample-ISP-InternalChn.c
+程序说明：该程序实现ISP 模块bypass的示例。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等，并安装多进程驱动；直接运行程序，默认在/tmp目录下生成H264/H265数据。
+
+5. sample-ISP-SetFPS.c
+程序说明：该程序实现ISP 帧率设置的示例。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等，并安装多进程驱动；直接运行程序，默认在/tmp目录下生成H264/H265数据。
+
+6. sample-Soft-photosensitive.c
+程序说明：该程序实现通过AWB RGB之间变化趋势和AE稳定性做IRCUT切换的示例。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等，并安装多进程驱动；直接运行程序，默认在/tmp目录下生成H264/H265数据。
+
+7. sample-Encoder-online-ldc-video.c
+程序说明：该程序根据运行时芯片型号统一实现T32/T33/T32Pro在线LDC示例。T32只支持LDC；T33/T32Pro支持LDC、I2D和HLDC。
+使用方法：修改sample-common.h中有关sensor、编码通道和码流存放信息；将res/ldc_lut_1920_1080_t32.bin和res/ldc_lut_1920_1080.bin放在可执行文件旁的res目录下；直接运行程序默认使用LDC，也可以传入模式参数：1=LDC、2=I2D、3=HLDC（T32传入非1参数会报错退出）。
+
+8. sample-Encoder-offline-ldc-video.c
+程序说明：该程序实现T33离线模式LDC I2D的示例
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息，修改sample-Encoder-offline-ldc-video.c中的LDC模式的宏选择对应模式，并安装多进程驱动：直接运行程序，默认在/tmp目录下生成H264/H265数据。
+
+[en]
+1. sample-AutoIR.c
+Program Description: This program implements IRCUT switching based on the variation trend between AWB RGB and the stability of AE.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and H264 stream files will be generated in the /tmp directory by default.
+
+2. sample-AutoZoom.c
+Program Description: This program provides an example of automatic zoom.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and H264/H265 stream files will be generated in the /tmp directory by default.
+
+3. sample-ISP-flip.c
+Program Description: This program demonstrates ISP mirror flipping; under pass-through mode, the sensor driver must support mirror flipping.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and H264 stream files will be generated in the /tmp directory by default.
+
+4. sample-ISP-InternalChn.c
+Program Description: This program shows an example of bypassing the ISP module.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h, and install the multi-process driver; run the program directly, and H264/H265 data will be generated in the /tmp directory by default.
+
+5. sample-ISP-SetFPS.c
+Program Description: This program provides an example of setting the ISP frame rate.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h, and install the multi-process driver; run the program directly, and H264/H265 data will be generated in the /tmp directory by default.
+
+6. sample-Soft-photosensitive.c
+Program Description: This program demonstrates IRCUT switching based on the variation trend between AWB RGB and the stability of AE.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h, and install the multi-process driver; run the program directly, and H264/H265 data will be generated in the /tmp directory by default.
+
+7. sample-Encoder-online-ldc-video.c
+Program Description: This program provides a unified T32/T33/T32Pro online LDC example. T32 supports LDC only; T33/T32Pro support LDC, I2D, and HLDC.
+Usage: Modify sensor, encoder, and stream settings in sample-common.h. Place ldc_lut_1920_1080_t32.bin and ldc_lut_1920_1080.bin under a res directory next to the executable. The default mode is LDC; pass 1=LDC, 2=I2D, or 3=HLDC as the first argument (T32 rejects values other than 1).
+
+8. sample-Encoder-offline-ldc-video.c
+Program Description: This program implements an example of T33 offline mode LDC I2D.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h, Modify the macro selection for the LDC mode in sample-Encoder-offline-ldc-video.c to correspond to the appropriate mode, and install the multi-process driver; run the program directly, and H264/H265 data will be generated in the /tmp directory by default.

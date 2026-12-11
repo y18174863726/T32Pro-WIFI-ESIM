@@ -1,0 +1,6 @@
+目录介绍：
+1、efuse_mmap：对efuse寄存器进行读写操作。（源码在 internal/efuse_mmap 下，
+该目录仅提供编译好的二进制与使用说明）。
+2、encrypt_uboot：对spl部分进行加密操作。
+3、sinature_uboot_pss：对spl部分进行加签操作。
+4、security_encryption_v1：对加签后的uboot固件以及uImage、rootfs进行加密操作。

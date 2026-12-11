@@ -1,0 +1,27 @@
+choice
+	prompt "device tree select"
+	default DT_PRJ009_GOAT
+
+config DT_PRJ009_GOAT
+	bool "GOAT PRJ009"
+	depends on SOC_PRJ009
+
+config DT_PRJ009_VELA
+	bool "VELA PRJ009"
+	depends on SOC_PRJ009
+
+config DT_PRJ009_ZERATUL
+	bool "ZERATUL"
+	depends on SOC_PRJ009
+
+config DT_PRJ009_ATLAS
+	bool "Atlas"
+	depends on SOC_PRJ009
+
+config DT_PRJ009_OMNI
+	bool "OMNI"
+	depends on SOC_PRJ009
+
+	help
+		Device tree supporting Atlas features
+endchoice

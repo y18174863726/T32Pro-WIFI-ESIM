@@ -1,0 +1,11 @@
+lib: ge8764c8
+uboot-2013.07: g9ce58b0
+uboot-2022.10: g39863ec
+kernel-3.10.14: g6bcb393
+kernel-4.4.94: g674dc1c
+kernel-5.10.260: ga9bc714
+busybox-1.22.1: gf42c3e5
+drivers: g368cde6
+doc: g1613dc5
+prebuilt: gb1ed52b
+carrier-server: gaad4c9f

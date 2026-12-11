@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3s3_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3s3_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/PRJ009/gc20c3s3.o 

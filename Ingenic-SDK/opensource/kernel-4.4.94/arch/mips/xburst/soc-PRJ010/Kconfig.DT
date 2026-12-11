@@ -1,0 +1,2 @@
+config DT_PYXIS_PRJ010
+	bool "PYXIS PRJ010"

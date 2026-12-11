@@ -1,0 +1,2 @@
+#!/bin/sh
+rmmod ingenic_sdhci_sdio sdhci mmc_block mmc_core

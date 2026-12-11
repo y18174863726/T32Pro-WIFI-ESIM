@@ -1,0 +1,10 @@
+# libmp4v2
+
+源码归档：`mp4v2-2.1.0.tar.gz`。执行 `./compile.sh` 构建静态库。
+
+许可证：MPL-1.1，见源码包 COPYING。
+
+源码包：`mp4v2-2.1.0.tar.gz`
+版本：`2.1.0`
+源码地址：https://codeload.github.com/enzo1982/mp4v2/tar.gz/refs/tags/v2.1.0
+SHA256：`8523d478c5c50247859de264ea6b702982cae425b5c88f5746fce9d9cc469ad8`

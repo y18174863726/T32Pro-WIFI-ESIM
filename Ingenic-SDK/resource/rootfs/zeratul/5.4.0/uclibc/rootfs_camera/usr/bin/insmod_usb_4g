@@ -1,0 +1,25 @@
+#!/bin/sh
+
+insmod /system/lib/modules/usb-common.ko
+insmod /system/lib/modules/udc-core.ko
+insmod /system/lib/modules/usbcore.ko
+insmod /system/lib/modules/dwc2.ko
+insmod /system/lib/modules/libcomposite.ko
+insmod /system/lib/modules/u_ether.ko
+insmod /system/lib/modules/usb_f_ecm.ko
+insmod /system/lib/modules/usb_f_ecm_subset.ko
+insmod /system/lib/modules/usb_f_rndis.ko
+#insmod /system/lib/modules/g_ether.ko
+insmod /system/lib/modules/usbhid.ko
+insmod /system/lib/modules/usbnet.ko
+insmod /system/lib/modules/usbserial.ko
+insmod /system/lib/modules/usb_wwan.ko
+insmod /system/lib/modules/option.ko
+insmod /system/lib/modules/cdc-acm.ko
+insmod /system/lib/modules/cdc-wdm.ko
+insmod /system/lib/modules/cdc_ether.ko
+
+
+#insmod /lib/modules/g_ether.ko
+
+

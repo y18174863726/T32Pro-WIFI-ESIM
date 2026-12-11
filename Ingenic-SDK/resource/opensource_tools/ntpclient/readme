@@ -1,0 +1,16 @@
+We provide automated script compilation. After the compilation is completed, the library will be generated in the install directory under the current path.
+
+sh complier-uclibc.sh
+
+or you want to deal yourself , see tar usage and complier usage
+usage:
+	tar -zxvf ntpclient_2024_132.tar.gz
+    patch -p0 < ntpclient_2024_132-for-mips-uclibc.patch 
+	cd ntpclient-2024
+    make
+
+complier:
+    Firstly, modify the Makefile by specifying the toolchain name for the CC macro.
+    After modification, execute the make command directly
+
+许可证：GPL-2.0-only，见源码包 HOWTO 和版权说明。

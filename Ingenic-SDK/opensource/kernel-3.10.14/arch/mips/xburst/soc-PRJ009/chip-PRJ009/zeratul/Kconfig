@@ -1,0 +1,14 @@
+choice
+	prompt "Board type"
+	depends on PLATFORM_PRJ009_ZERATUL
+	default BOARD_ZERATUL_INDUS_V1
+
+config BOARD_ZERATUL_INDUS_V1
+	bool "Zeratul INDUS_V1"
+	depends on PLATFORM_PRJ009_ZERATUL
+
+endchoice
+
+config BOARD_NAME
+	string
+	default "Zeratul" if BOARD_ZERATUL_INDUS_V1

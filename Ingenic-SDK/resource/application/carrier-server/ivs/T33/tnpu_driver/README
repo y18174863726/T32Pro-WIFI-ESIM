@@ -1,0 +1,48 @@
+TNPU Driver Guide (T32V)
+
+1. Build
+   - Default kernel tree:
+     `make`
+   - Custom kernel tree:
+     `make ISVP_ENV_KERNEL_DIR=/path/to/linux`
+   - `ISVP_ENV_KERNEL_DIR` must point to the exact kernel source used by the target board.
+
+2. Load and unload
+   - Basic load (default parent clock is `apll`):
+     `insmod tnpu.ko`
+   - Force a specific parent clock and rate:
+     `insmod tnpu.ko parent_clk_name=apll tnpu_clk_rate=600000000`
+   - Create a 16 MiB CMA pool at load time:
+     `insmod tnpu.ko cma_pool_size=0x1000000`
+   - Unload:
+     `rmmod tnpu`
+
+3. Driver parameters
+   - `parent_clk_name`: `apll`, `vpll`, or `mpll`; default is `apll`
+   - `tnpu_clk_rate`: clock rate in Hz
+   - `cma_pool_size`: pool size in bytes
+   - If bootargs contain `nmem=...`, the driver prefers NMEM and does not use `cma_pool_size`.
+
+4. Runtime pool management
+   - Show current allocations and loaded shared libraries:
+     `echo "show" > /dev/ingenic-npu`
+   - Create a pool from CMA:
+     `echo "alloc 0x1000000" > /dev/ingenic-npu`
+   - Release the current pool:
+     `echo "free" > /dev/ingenic-npu`
+   - Build a pool from a fixed physical base address:
+     `echo "pool_paddr 0x40000000" > /dev/ingenic-npu`
+
+5. Common checks
+   - Kernel mismatch is the main cause of `insmod` failures.
+   - Check the running kernel on the board:
+     `uname -r`
+   - Check the module build tag on the host:
+     `modinfo tnpu.ko | grep vermagic`
+
+6. Debug switches
+   Enable the following macros in `tnpu_drv.h` only for diagnosis:
+   - `CONFIG_TNPU_DEV_DEBUG`
+   - `CONFIG_TNPU_MEM_DEBUG`
+   - `CONFIG_TNPU_CORE_DEBUG`
+   - `CONFIG_TNPU_DUTY_RATIO_DEBUG`

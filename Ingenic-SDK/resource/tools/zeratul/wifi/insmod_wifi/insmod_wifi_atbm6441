@@ -1,0 +1,2 @@
+#!/bin/sh
+insmod /lib/modules/atbm6041_wifi_sdio.ko

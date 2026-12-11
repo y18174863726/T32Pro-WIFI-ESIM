@@ -1,0 +1,84 @@
+diff --git a/config.sub b/config.sub
+index 20f7cf2..9708277 100755
+--- a/config.sub
++++ b/config.sub
+@@ -1416,6 +1416,7 @@ case $os in
+ 	      | -powermax* | -dnix* | -nx6 | -nx7 | -sei* | -dragonfly* \
+ 	      | -skyos* | -haiku* | -rdos* | -toppers* | -drops* | -es* \
+ 	      | -onefs* | -tirtos* | -phoenix* | -fuchsia* | -redox* | -bme* \
++	      | -uclibc-gnu* \
+ 	      | -midnightbsd*)
+ 	# Remember, each alternative MUST END IN *, to match a version number.
+ 		;;
+diff --git a/include/config.h b/include/config.h
+index fa16e39..56dda5a 100644
+--- a/include/config.h
++++ b/include/config.h
+@@ -20,7 +20,7 @@
+ #define HAVE_PTHREAD 1
+ 
+ /* Have PTHREAD_PRIO_INHERIT. */
+-#define HAVE_PTHREAD_PRIO_INHERIT 1
++/* #undef HAVE_PTHREAD_PRIO_INHERIT */
+ 
+ /* Define to 1 if you have the <selinux/label.h> header file. */
+ /* #undef HAVE_SELINUX_LABEL_H */
+diff --git a/tests/fs-tests/integrity/integck.c b/tests/fs-tests/integrity/integck.c
+index 0a7f142..4ff9d79 100644
+--- a/tests/fs-tests/integrity/integck.c
++++ b/tests/fs-tests/integrity/integck.c
+@@ -2876,8 +2876,8 @@ static void parse_mount_options(const char *mount_opts)
+ 			;
+ 		else if (!strcmp(opt, "ro"))
+ 			fsinfo.mount_flags |= MS_RDONLY;
+-		else if (!strcmp(opt, "dirsync"))
+-			fsinfo.mount_flags |= MS_DIRSYNC;
++		/* else if (!strcmp(opt, "dirsync")) */
++		/* 	fsinfo.mount_flags |= MS_DIRSYNC; */
+ 		else if (!strcmp(opt, "noatime"))
+ 			fsinfo.mount_flags |= MS_NOATIME;
+ 		else if (!strcmp(opt, "nodiratime"))
+@@ -2886,8 +2886,8 @@ static void parse_mount_options(const char *mount_opts)
+ 			fsinfo.mount_flags |= MS_NOEXEC;
+ 		else if (!strcmp(opt, "nosuid"))
+ 			fsinfo.mount_flags |= MS_NOSUID;
+-		else if (!strcmp(opt, "relatime"))
+-			fsinfo.mount_flags |= MS_RELATIME;
++		/* else if (!strcmp(opt, "relatime")) */
++		/* 	fsinfo.mount_flags |= MS_RELATIME; */
+ 		else if (!strcmp(opt, "sync"))
+ 			fsinfo.mount_flags |= MS_SYNCHRONOUS;
+ 		else {
+diff --git a/tests/mtd-tests/flash_speed.c b/tests/mtd-tests/flash_speed.c
+index 0058269..e530c64 100644
+--- a/tests/mtd-tests/flash_speed.c
++++ b/tests/mtd-tests/flash_speed.c
+@@ -260,12 +260,12 @@ static int read_eraseblock_by_2pages(int ebnum)
+ 
+ static void start_timing(void)
+ {
+-	clock_gettime(CLOCK_MONOTONIC_RAW, &start);
++	clock_gettime(CLOCK_MONOTONIC, &start);
+ }
+ 
+ static void stop_timing(void)
+ {
+-	clock_gettime(CLOCK_MONOTONIC_RAW, &finish);
++	clock_gettime(CLOCK_MONOTONIC, &finish);
+ }
+ 
+ static long calc_speed(void)
+diff --git a/ubifs-utils/mkfs.ubifs/mkfs.ubifs.h b/ubifs-utils/mkfs.ubifs/mkfs.ubifs.h
+index aa03239..8f01860 100644
+--- a/ubifs-utils/mkfs.ubifs/mkfs.ubifs.h
++++ b/ubifs-utils/mkfs.ubifs/mkfs.ubifs.h
+@@ -46,7 +46,9 @@
+ #include <uuid.h>
+ #include <sys/file.h>
+ 
++#ifdef WITH_CRYPTO
+ #include <openssl/rand.h>
++#endif
+ 
+ #include <mtd/ubifs-media.h>
+ 

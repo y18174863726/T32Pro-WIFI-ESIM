@@ -1,0 +1,20 @@
+/*
+ *下面主要介绍WIFI包种各个目录的作用
+ *详细使用请看SDK使用手册
+ */
+.
+├── build                   /*<build_camera_wifi.sh 这个是正常系统添加wifi的脚本,build_recovery_wifi.sh 这个是recovery系统添加wifi的脚本>*/
+│   ├── build_camera_wifi.sh/*<注意:使用哪个系统要对应添加,否则无法找到wifi驱动>*/
+│   ├── build_recovery_wifi.sh
+│   └── README
+├── drivers                 /*wifi所需驱动*/
+│   ├── camera
+│   └── recovery
+├── insmod_wifi             /*<加载wifi脚本>*/
+|	├── insmod_wifi_atbm6441
+│   ├── insmod_wifi_inp1015
+│   ├── insmod_wifi_recovery_atbm6441
+│   └── insmod_wifi_recovery_inp1015
+├── mmc_detect              /*<mmc 测试demo>*/
+    ├── Makefile
+    └── mmc_detect.c

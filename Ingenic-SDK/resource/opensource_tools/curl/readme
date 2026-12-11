@@ -1,0 +1,10 @@
+# curl
+
+源码归档：`curl-8.10.1.tar.gz`。默认依赖同级 `../openssl/_install` 的 OpenSSL。
+
+许可证：curl License（MIT 风格），见源码包 COPYING。
+
+源码包：`curl-8.10.1.tar.gz`
+版本：`8.10.1`
+源码地址：https://gitee.com/mirrors/curl/repository/archive/curl-8_10_1.tar.gz
+SHA256：`5aaf131294f734756325dd99d849518c9a5060fc702517ab3064c76257dc700c`

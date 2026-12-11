@@ -1,0 +1,18 @@
+#!/bin/sh
+rmmod cdc_ether
+rmmod cdc-wdm
+rmmod option
+rmmod usb_wwan
+rmmod usbserial
+rmmod usbnet
+rmmod usbhid
+rmmod usb_f_rndis
+rmmod usb_f_ecm_subset
+rmmod usb_f_ecm
+rmmod u_ether
+rmmod libcomposite
+rmmod dwc2
+rmmod usbcore
+rmmod udc-core
+rmmod usb-common
+

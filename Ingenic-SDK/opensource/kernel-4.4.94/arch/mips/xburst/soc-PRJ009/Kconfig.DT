@@ -1,0 +1,11 @@
+config DT_GOAT_PRJ009
+	bool "GOAT PRJ009"
+
+config DT_VELA_PRJ009
+	bool "VELA PRJ009"
+
+config DT_ZERATUL_PRJ009
+	bool "ZERATUL PRJ009"
+
+config DT_ATLAS_PRJ009
+	bool "ATLAS PRJ009"

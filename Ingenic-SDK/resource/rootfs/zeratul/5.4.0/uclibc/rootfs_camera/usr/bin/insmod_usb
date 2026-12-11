@@ -1,0 +1,11 @@
+#!/bin/sh
+
+insmod /lib/modules/usb-common.ko
+insmod /lib/modules/udc-core.ko
+
+insmod /lib/modules/libcomposite.ko
+insmod /lib/modules/usb_f_mass_storage.ko
+insmod /lib/modules/usb_f_fs.ko
+insmod /lib/modules/dwc2.ko
+
+

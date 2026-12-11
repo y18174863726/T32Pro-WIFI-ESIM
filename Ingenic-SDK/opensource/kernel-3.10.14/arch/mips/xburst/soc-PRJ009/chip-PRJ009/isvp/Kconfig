@@ -1,0 +1,21 @@
+choice
+	prompt "Board type"
+	depends on PLATFORM_PRJ009_ISVP
+	default PRJ009_BOARD_GOAT
+
+config PRJ009_BOARD_GOAT
+	bool "Goat"
+	select TRACEPOINTS
+	depends on PLATFORM_PRJ009_ISVP
+
+config PRJ009_BOARD_VELA
+	bool "Vela"
+	select TRACEPOINTS
+	depends on PLATFORM_PRJ009_ISVP
+
+endchoice
+
+config BOARD_NAME
+	string
+	default "Goat" if PRJ009_BOARD_GOAT
+	default "Vela" if PRJ009_BOARD_VELA

@@ -1,0 +1,7 @@
+# wpa_and_hostpad tests
+
+测试入口：`./test.sh`。
+
+
+
+许可证：目录内组件混合：hostapd/wpa_supplicant 为 BSD-3-Clause，libnl 为 LGPL-2.1-only，OpenSSL 3 为 Apache-2.0 + OpenSSL 项目许可；测试目录不改变组件许可证，具体版权和许可证正文以源码包随附文件为准。

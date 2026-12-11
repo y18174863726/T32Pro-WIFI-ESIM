@@ -1,0 +1,10 @@
+# openssl
+
+源码归档：`openssl-1.1.1w.tar.gz`。执行 `./compile.sh` 可构建 MIPS 静态库。
+
+许可证：OpenSSL License + 原 SSLeay License 双许可证，见源码包 LICENSE。
+
+源码包：`openssl-1.1.1w.tar.gz`
+版本：`1.1.1w`
+源码地址：https://gitee.com/mirrors/openssl/repository/archive/OpenSSL_1_1_1w.tar.gz
+SHA256：`2130e8c2fb3b79d1086186f78e59e8bc8d1a6aedf17ab3907f4cb9ae20918c41`

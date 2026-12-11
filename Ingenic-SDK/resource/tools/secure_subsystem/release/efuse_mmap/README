@@ -1,0 +1,47 @@
+efuse_tool执行一共有三种传参方式：
+
+efuse_tool会自动识别芯片型号（CHIP_ID byte3：0x32 为T32系列，其中bit0=1为T32Pro；
+0x33 为T33），并据此选用对应的eFuse控制器时序与段布局，无需人工指定。
+
+方式一（安全启动烧录）：
+./efuse_tool e gpio_num sha256.bin
+e:
+配置RSA E值，只可以配置“65537”或者“3”两个E值;
+gpio_num:
+EFUSE的使能引脚配置,可以配置“0~127”; PA00~PA31:(0~31),PB00~PB31:(32~63),PC00~PC31(64~95),PD00~PD31(96~127);
+sha256.bin:
+配置RSA 密钥值，注意256bit大小;
+
+方式二（dump EFUSE数据）：
+./efuse_tool dump
+
+方式三（任意位置读写）：
+./efuse_tool gpio_num  w  offset  efuse_data.bin
+./efuse_tool gpio_num  r  offset  size
+./efuse_tool gpio_num  w  offset  -h  hex_string
+./efuse_tool gpio_num  w  offset  -s  ascii_string
+./efuse_tool gpio_num  r  offset  -h  len
+./efuse_tool gpio_num  r  offset  -s  len
+gpio_num:
+EFUSE的使能引脚配置,可以配置“0~127”; PA00~PA31:(0~31),PB00~PB31:(32~63),PC00~PC31(64~95),PD00~PD31(96~127);
+w:
+写方向;
+r:
+读方向；
+offset:
+读写位置偏移配置，详细参考“安全子系统使用说明”中“OTP地址”;
+efuse_data.bin:
+写内容，以文件方式输入;
+size:
+读大小配置;
+-h:
+写/读内容按16进制字符串处理，如“-h 0300”表示依次写入 0x03、0x00 两个字节;
+-s:
+写/读内容按ASCII字符串处理，如“-s hello”。
+
+注意事项：
+
+SC_EN需客户手动配置（重要）
+为保证安全，本工具不再自动置位SC_EN。方式一执行完成后，SCBoot摘要已写入，
+但SC_EN仍为0，需客户自行执行以下命令置位。
+注意：eFuse为一次性烧写，SC_EN置位后不可撤销，请先确认SCBoot摘要已正确写入再执行：

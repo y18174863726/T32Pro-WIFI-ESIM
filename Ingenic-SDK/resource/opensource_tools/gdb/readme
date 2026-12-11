@@ -1,0 +1,9 @@
+# gdb
+
+源码归档：`gdb-7.9.1.tar.gz`，并包含 ncurses 依赖归档。构建方法见 `compiler.sh` 和 `Makefile`。
+
+许可证：GDB 7.9.1 为 GPL-3.0-or-later；ncurses 依赖使用其自身的 MIT 风格许可证。源码包中的许可证和版权文件必须随归档保留。
+
+上游地址：<https://ftp.gnu.org/gnu/gdb/>、<https://ftp.gnu.org/gnu/ncurses/>。
+
+构建入口：`./compiler.sh`（默认 `mips-linux-uclibc`，可通过 `OSDRV_CROSS` 和 `OSDRV_CROSS_CFLAGS` 覆盖）。

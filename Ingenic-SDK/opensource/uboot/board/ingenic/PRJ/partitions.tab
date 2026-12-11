@@ -1,0 +1,14 @@
+property:
+    disk_size = 29824m
+    gpt_header_lba = 512
+    custom_signature = 0
+
+partition:
+	#name     =  start,   size, fstype
+	uboot     =     0m,     1m,
+	kernel    =     1m,     4m, EMPTY
+	rootfs    =     5m,     4m, LINUX_FS
+	system    =     9m,     40m, LINUX_FS
+	user      =     49m,    29775m, FAT_FS
+
+#fstype could be: LINUX_FS, FAT_FS, EMPTY

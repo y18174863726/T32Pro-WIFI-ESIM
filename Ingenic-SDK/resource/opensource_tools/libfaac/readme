@@ -1,0 +1,10 @@
+# libfaac
+
+源码归档：`faac-1.31.1.tar.gz`。执行 `./compile.sh` 构建；README 中的 MPEG-4 专利和产品范围声明必须同时审查。
+
+许可证：FAAC 修改部分为 LGPL-2.1-or-later；COPYING 为早期 Library GPL v2；ISO MPEG-4 参考代码另有版权和专利声明。
+
+源码包：`faac-1.31.1.tar.gz`
+版本：`1.31.1`
+源码地址：https://codeload.github.com/knik0/faac/tar.gz/refs/tags/faac-1.31.1
+SHA256：`3191bf1b131f1213221ed86f65c2dfabf22d41f6b3771e7e65b6d29478433527`

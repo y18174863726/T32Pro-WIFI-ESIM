@@ -1,0 +1,24 @@
+diff -u ntpclient-2024/Makefile ntpclient-2024-mips/Makefile
+--- ntpclient-2024/Makefile	2022-03-13 14:52:01.000000000 +0800
++++ ntpclient-2024-mips/Makefile	2025-05-10 10:02:23.836664545 +0800
+@@ -16,6 +16,8 @@
+ # but as of ntpclient-2015, I cleaned up those casts enough to make both
+ # gcc-4.9.2 and clang-3.5.0 happy without it.
+ 
++# To cross-compile mips
++CC = mips-linux-uclibc-gnu-gcc
+ CFLAGS += -std=c99  # should also still work with -std=c89
+ CFLAGS += -D_DEFAULT_SOURCE
+ CFLAGS += -Wall -Wextra
+@@ -24,7 +26,7 @@
+ CFLAGS += -DPRECISION_SIOCGSTAMP
+ CFLAGS += -DENABLE_DEBUG
+ CFLAGS += -DENABLE_REPLAY
+-# CFLAGS += -DUSE_OBSOLETE_GETTIMEOFDAY
++CFLAGS += -DUSE_OBSOLETE_GETTIMEOFDAY
+ 
+ LOADLIBES += -lrt
+ 
+Only in ntpclient-2024-mips/: ntpclient
+Only in ntpclient-2024-mips/: ntpclient.o
+Only in ntpclient-2024-mips/: phaselock.o

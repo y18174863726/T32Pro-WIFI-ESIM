@@ -1,0 +1,16 @@
+
+config.status
+config.h
+main
+crc
+sensor_calibration_sections
+!tag_generator/tag_generator_t41.c
+tag_generator/*.bin
+tag_generator/*.o
+tag_generator/tag_generator_PRJ007_*
+tag_generator/tag_generator_host
+sensor_start_table/*.bin
+sensor_start_table/libz_config.h
+*.o
+tags
+tag_generator/sensor_common.bin.jzlzma

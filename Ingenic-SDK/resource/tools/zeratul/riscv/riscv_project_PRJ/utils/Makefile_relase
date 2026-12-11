@@ -1,0 +1,64 @@
+SENSOR=sc3335
+$(shell cat ./sensor/$(SENSOR).c > ./sensor/actual_sensor.h)
+TARGET:=t31_riscv_fw
+
+LD_SCRIPT=./link.riscv.t31.ld
+
+BUILD_DIR = .
+PREFIX = riscv32-unknown-elf-
+GXX = $(PREFIX)g++
+GCC = $(PREFIX)gcc
+LD  = $(PREFIX)gcc
+DUMP= $(PREFIX)objdump
+AR = $(PREFIX)ar cr
+OBJCOPY=$(PREFIX)objcopy
+LIB = ./libriscv.a 
+
+OBJCOPY_VERLOG_OPT= --target verilog --strip-all
+OBJCOPY_BIN_OPT	= -O binary
+
+GCC_CFLAGS:= -Os -Wno-abi -fno-builtin -fno-exceptions -ffunction-sections -fomit-frame-pointer \
+	   -fshort-wchar -Wall -static -Wno-unused
+
+GCC_OPT = $(GCC_CFLAGS) -I ./include 
+
+LD_OPT  = -T $(LD_SCRIPT) -Wl,-gc-sections 
+DUMP_OPT = $(EXTRA_DUMP_OPT)
+
+#for debug
+.PRECIOUS: $(BUILD_DIR)/%.out $(BUILD_DIR)/%.dump 
+	
+	#$(BUILD_DIR)/%.dump $(BUILD_DIR)/%.o 
+
+
+All: $(BUILD_DIR)/$(TARGET).ver
+	@./tools/ver_to_bin $(BUILD_DIR)/$(TARGET).ver riscv_fw_$(SENSOR).bin
+	@./tools/check_ddr_to_imem $(BUILD_DIR)/$(TARGET).dump
+	@rm *.dump *.out *.ver
+
+
+./sensor/sensor_common.o	: ./sensor/sensor_common.c 
+	@$(GCC) $(GCC_OPT) -c -o $@ 	$<
+
+%.out : ./sensor/sensor_common.o $(LIB) 
+	@$(LD) $(LD_OPT)  $^ -o $@ -nostdlib
+
+%.dump : %.out
+	@$(DUMP) $(DUMP_OPT) -D $< >| $@
+
+%.ver : %.out %.dump
+	@$(OBJCOPY) $(OBJCOPY_VERLOG_OPT) $< $@
+
+%.vmem : %.ver
+	@v2m $< $@
+
+$(BUILD_DIR):
+	mkdir $@
+
+
+help:
+
+clean:
+	@rm -fR ./sensor/sensor_common.o
+	@rm -f *.dump
+	@rm -f *.out *.ver *.bin

@@ -1,0 +1,13 @@
+We provide automated script compilation. After the compilation is completed, the library will be generated in the install directory under the current path.
+
+sh complier.sh
+
+or you want to deal yourself , see tar usage and complier usage
+usage:
+	tar -zxvf dmalloc-5.6.5.tgz
+	cd dmalloc-5.6.5
+    ./configure --prefix=/absolute/path/output --build=i386 --host=mipsel-linux-gnu --enable-cxx --enable-threads
+    make -j32
+    make install
+
+许可证：dmalloc 自定义宽松许可证，见源码包 LICENSE.txt。

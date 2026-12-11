@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx586/sensor_imx586_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx586/sensor_imx586_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx586/PRJ009/imx586.o 

@@ -1,0 +1,47 @@
+[root@Ingenic-uc1_1:t32p]# ./sample-multiobjectDet 000000001000_w640_h360.nv12 640 360
+j: 0
+rrrrrrrrrrrr
+sensor_sub_width = 640, sensor_sub_height = 360
+INFO(ivs): multiobjectdet version:0.1.18(00000118_8c1671e) built:20261015-0921(5.4.0 mips@aie)
+INFO(ivs): init param frame=640x360 model_type=personvehicleDet-800K model0=0x583664 skip=0 max_box=100 detdist=-1 det_size=640 stop_det=0 ptime=1
+INFO(ivs): init param track switch=0 lifecycle=0 hist=0 track_move_filter=0 track_move_iou=0.000 track_move_ids_size=0
+INFO(ivs): init param move enable=0 filter=0 grid=0 sensor=0 move_det_size=0 move_sense=0 move_min_w=0 move_min_h=0 move_sldwin=0 move_ids_size=0 motor_feedback=0 motor_stop=0
+INFO(ivs): init param perm enable=0 permcnt=0 linger_switch=0 linger_time=0 virrail_switch=0 hotmap=0 hot_w=0 hot_h=0 det_data=0 observation_period=5 active_count=2 shared_memory=0
+INFO(ivs): init param sense: 3 3 3 3 3 3 3 4 4 7 3 3 3 3 3 3 3 3 3 3 0 0 0 0 0 0 0 0 0 0
+[multiobjectDet warning] sensor_size needs to be greater than 0, use 1 by default !!!!!!
+check_model_file cost time: 0.002 ms
+model_path:./model/personvehicleDet-800K.mgk 
+Lib uranus core  version:           
+  VERSION                 0.0.8 
+  GIT                     cdd240a 
+Version segment contains 8 entries:
+  Name                  Version
+  MAGIK CORE VER          0.0.8
+  MAGIK CORE GIT          cdd240a
+  MAGIK COMPILE VER       0.0.1
+  MAGIK COMPILE GIT       7e2d2014
+  URANUS INFER KIT VER    0.0.0.1.ALPHA
+  URANUS INFER KIT GIT    e5f8be4
+  MINIMUM VALID CORE VER   0.0.3
+  MAGIK TRANS KIT GIT     ad214d0
+magik_load_model start
+magik_load_model cost time: 4.537 ms
+get_all_memory_size: 2527232 B 2468.00 KB 2.41 M
+cma_free: 81358848 cma_total: 83886080 cma_used: 2527232
+rmem_vaddr_test = 77a5f000
+sample_ivs_multiobjectdet_start
+frame_num: 1
+multiobject detect all time : 16.709999ms
+r->count 8, r->count_move=0,index:0
+isperson: 0 
+multiobject location: trackID[0], classID[0], confidence[0.883927], [266, 68, 353, 313]
+multiobject location: trackID[0], classID[0], confidence[0.864584], [511, 138, 639, 351]
+multiobject location: trackID[0], classID[0], confidence[0.848174], [334, 106, 413, 339]
+multiobject location: trackID[0], classID[0], confidence[0.799034], [117, 108, 198, 286]
+multiobject location: trackID[0], classID[0], confidence[0.766993], [46, 138, 110, 294]
+multiobject location: trackID[0], classID[0], confidence[0.762211], [412, 140, 521, 351]
+multiobject location: trackID[0], classID[0], confidence[0.751706], [207, 127, 290, 306]
+multiobject location: trackID[0], classID[0], confidence[0.701188], [386, 113, 467, 350]
+
+sample_ivs_multiobjectdet_stop
+

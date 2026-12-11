@@ -1,0 +1,41 @@
+[cn]
+1. sample-KernEnc.c
+程序说明：该程序仅获取kernel启动阶段时的编码流
+使用方法：需内核打开内核编码和内核ISP配置选项（该功能只在Zeratul和Atlas上支持）；make后直接运行
+
+2. sample-KernEnc-video.c
+程序说明：该程序实现获取kernel启动阶段的编码流和应用层阶段编码出流以及JPEG抓图的基础功能。
+使用方法：需内核打开内核编码和内核ISP配置选项（该功能只在Zeratul和Atlas上支持）；修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264/JPEG码流文。
+
+3. sample-Snap-Kernel-raw.c
+程序说明：该程序实现获取kernel启动阶段的raw图功能
+使用方法：需内核打开内核ISP配置选项（该功能只在Zeratul和Atlas上支持）；make后直接运行
+
+4. sample-Snap-Kernel-yuv.c
+程序说明：该程序实现获取kernel启动阶段的yuv图功能
+使用方法：需内核打开内核ISP配置选项（该功能只在Zeratul和Atlas上支持）；make后直接运行
+
+5. sample-Joint-KernEnc-video.c
+程序说明：该程序实现获取kernel启动阶段的拼接编码流和应用层阶段拼接编码出流
+使用方法：需内核打开内核编码和内核ISP的拼接配置（该功能只在Zeratul和Atlas上支持）；修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264/JPEG码流文。
+[en]
+1. sample-KernEnc.c
+Description: This sample only acquires the encoded stream during the kernel startup phase.
+Usage: The kernel encoding configuration option needs to be enabled in the kernel (this feature is only supported on Zeratul and Atlas). Run directly after making.
+
+2. sample-KernEnc-video.c
+Description: This sample realizes the basic functions of obtaining the encoded stream during the kernel startup stage, the encoded stream produced during the application layer stage, and the JPEG screenshot.
+Usage: The kernel encoding configuration option needs to be enabled in the kernel (this feature is only supported on Zeratul and Atlas). And modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; run the sample directly, and H264/H265/JPEG stream files will be generated in the /tmp directory by default.
+
+3. sample-Snap-Kernel-raw.c
+Description: This sample realizes the function of obtaining the RAW image during the kernel startup stage.
+Usage: The kernel encoding configuration option needs to be enabled in the kernel (this feature is only supported on Zeratul and Atlas).  Run directly after making.
+
+4. sample-Snap-Kernel-yuv.c
+Description: This sample realizes the function of obtaining the YUV image during the kernel startup stage.
+Usage: The kernel encoding configuration option needs to be enabled in the kernel (this feature is only supported on Zeratul and Atlas).  Run directly after making.
+
+5. sample-Joint-KernEnc-video.c
+Description: This sample is designed to obtain the spliced encoded stream during the kernel startup phase and the spliced encoded output stream at the application layer stage.
+Usage: The kernel needs to be enabled for kernel encoding and kernel ISP stitching configuration (this feature is only supported on Zeratul and Atlas); modify the sample-common.h file, including sensor information, encoding channel information, and stream storage information, etc.; run the program directly, and by default, H264/H264/JPEG streams will be generated in the /tmp directory.
+

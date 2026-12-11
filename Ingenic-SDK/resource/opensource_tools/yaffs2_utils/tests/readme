@@ -1,0 +1,7 @@
+# tests
+
+运行 `./test.sh` 会校验 YAFFS 源码包、应用根目录补丁、构建 `mkyaffsimage` 和 `mkyaffs2image`，并生成一个非空 YAFFS2 镜像。
+
+板端测试目标可配置为 Workbench 的 `T32Pro vela板 单摄` / `COM5`。将测试入口生成的镜像工具部署到板端后执行。
+
+许可证：YAFFS 文件按 GPL-2.0；部分头文件标注 LGPL-2.1；测试目录不改变组件许可证，具体版权和许可证正文以源码包随附文件为准。

@@ -1,0 +1,3 @@
+obj-$(CONFIG_PLATFORM_PRJ009_ISVP)		+= isvp/
+obj-$(CONFIG_PLATFORM_PRJ009_ZERATUL)		+= zeratul/
+obj-$(CONFIG_PLATFORM_PRJ009_ATLAS)		+= atlas/

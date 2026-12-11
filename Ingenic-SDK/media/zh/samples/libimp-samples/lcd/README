@@ -1,0 +1,9 @@
+[cn]
+1. sample-LCD.c
+程序说明：该程序实现通过非绑定方式获取非直通通道YUV数据，并送给LCD进行显示。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序。
+
+[en]
+1. sample-LCD.c
+Program Description: This program obtains YUV data from non-pass-through channels through a non-binding method and sends it to the LCD for display.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly.

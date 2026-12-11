@@ -1,0 +1,23 @@
+# Aliases extracted from modules themselves.
+alias fs-squashfs squashfs
+alias fs-vfat vfat
+alias fs-nfs nfs
+alias fs-jffs2 jffs2
+alias of:N*T*Cingenic,sfc* jz_sfc
+alias sdio:c*vC8A1d2082* aic8800_fdrv
+alias sdio:c*vC8A1d0082* aic8800_fdrv
+alias sdio:c*vC8A1dC08D* aic8800_fdrv
+alias sdio:c*v5449d0145* aic8800_fdrv
+alias sdio:c07v*d* aic8800_bsp
+alias of:N*T*Cingenic,dwc2-hsotg* dwc2
+alias usbfunc:mass_storage usb_f_mass_storage
+alias usbfunc:ffs usb_f_fs
+alias fs-functionfs usb_f_fs
+alias of:N*T*Carasan,sdhci-4.9a* sdhci_of_arasan
+alias of:N*T*Carasan,sdhci-5.1* sdhci_of_arasan
+alias of:N*T*Carasan,sdhci-8.9a* sdhci_of_arasan
+alias platform:ingenic,sdhci ingenic_sdhci_sdio
+alias of:N*T*Cingenic,sdhci* ingenic_sdhci_sdio
+alias mmc:block mmc_block
+alias rpc_pipefs sunrpc
+alias fs-rpc_pipefs sunrpc

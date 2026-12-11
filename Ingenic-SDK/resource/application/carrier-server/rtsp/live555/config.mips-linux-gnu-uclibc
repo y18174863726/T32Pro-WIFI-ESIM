@@ -1,0 +1,17 @@
+COMPILE_OPTS =		$(INCLUDES) -I. -O2 -Wall -march=mips32r2 -Wno-unused-variable -DSOCKLEN_T=socklen_t -D_LARGEFILE_SOURCE=1 -DXLOCALE_NOT_USED=1 -DALLOW_RTSP_SERVER_PORT_REUSE=1
+C =			c
+C_COMPILER =		mips-linux-uclibc-gnu-gcc
+C_FLAGS =		$(COMPILE_OPTS) $(CPPFLAGS) $(CFLAGS)
+CPP =			cpp
+CPLUSPLUS_COMPILER =	mips-linux-uclibc-gnu-g++
+CPLUSPLUS_FLAGS =	$(COMPILE_OPTS) -Wall -DBSD=1 $(CPPFLAGS) $(CXXFLAGS) #-DDEBUG
+OBJ =			o
+LINK =			mips-linux-uclibc-gnu-g++ -o
+LINK_OPTS =		-L. $(LDFLAGS)
+CONSOLE_LINK_OPTS =	$(LINK_OPTS)
+LIBRARY_LINK =		mips-linux-uclibc-gnu-ar cr
+LIBRARY_LINK_OPTS =
+LIB_SUFFIX =			a
+LIBS_FOR_CONSOLE_APPLICATION =
+LIBS_FOR_GUI_APPLICATION =
+EXE =

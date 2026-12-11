@@ -1,0 +1,30 @@
+[zh]
+1. sample-Atlas-Encoder-video.c
+程序说明：该程序主要对视频流AOV功能的演示。例程覆盖多路码流测试，包括如何开启AOV功能，AOV模式如何切换到长出流模式，长出流切换到AOV模式。
+使用方法：
+修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等。
+编译并运行sample程序，根据提示开启相应的功能。更多支持功能可以执行./sample-Atlas-Encoder-video --help
+2. sample-Atlas-Ai.c
+程序说明：该程序主要对音频流AOV功能的演示。针对拾音的AOV功能。放音流程与拾音相似。
+2. sample-Atlas-video-audio.c
+程序说明：该程序主要对音视频AOV功能演示
+
+
+[en]
+1. sample-Atlas-Encoder-video.c
+Description:
+	This program demonstrates the AOV (Always on Video) functionality for video streams. It covers multi-stream testing, including:
+	Enabling the AOV feature
+	Switching from AOV mode to long recording mode$
+	Switching from long recording mode back to AOV mode
+Usage:
+Modify configurations in sample-common.h:
+	Sensor settings
+	Encoding channel parameters
+	Stream storage paths
+Compile and run the sample program.Follow prompts to enable specific functions.For additional support, execute:./sample-Atlas-Encoder-video --help
+2.sample-Atlas-Ai.c
+Description:
+    This program demonstrates the AOV (Always on Video) functionality for audio streams.For the AOV function of recording, the playback process is similar to that of recording.
+2.sample-Atlas-video-audio.c
+Description: This program demonstrates the audio and video AOV functions.

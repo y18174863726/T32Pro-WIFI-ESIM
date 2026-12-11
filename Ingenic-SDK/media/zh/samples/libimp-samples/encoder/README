@@ -1,0 +1,57 @@
+[cn]
+1. sample-Encoder-video.c
+程序说明：该程序实现ISP出图和H264/H265编码出流，以及JPEG抓图的基础功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264/JPEG码流文件。
+
+2. sample-Encoder-jpeg.c
+程序说明：该程序实现ISP出图和JPEG编码出流的基础功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成JPEG码流文件。
+
+3. sample-Encoder-Input-yuv.c
+程序说明：该程序实现外部输入NV12图片，编码成H264/H265/JPEG码流的功能。
+使用方法：将res/640x360_f10.nv12文件拷贝到与可执行文件同级目录下，程序读取文件进行编码，默认在/tmp目录下生成H264/H265/JPEG码流文件。
+
+4. sample-Encoder-MutiProcess.c
+程序说明：该程序实现多进程编码的功能。
+使用方法：将res/640x360_f10.nv12文件拷贝到与可执行文件同级目录下；先运行sample-Encoder-video，当做主进程；再运行sample-Encoder-MutiProcess，当做次进程，主次进程可同时编码，并在/tmp目录下生成H264/H265/JPEG码流文件。
+
+5. sample-Encoder-changeRes.c
+程序说明：该程序实现编码通道0切换分辨率的功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，程序会切换通道0的分辨率，默认在/tmp目录下生成不同分辨率的码流文件。
+
+6. sample-Encoder-changeRcMode.c
+程序说明：该程序实现动态切换码控模式的功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，程序会动态切换码控模式，默认在/tmp目录下生成H264/H265/JPEG码流文件。
+
+7. sample-Encoder-video-Roi.c
+程序说明：该程序实现动态配置编码ROI功能。程序提供了矩形ROI、MAP ROI的例程。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；程序默认使用矩形ROI，可以通过宏控切换矩形ROI和MAP ROI，默认在/tmp目录下生成H264/H265码流文件。
+
+[en]
+1. sample-Encoder-video.c
+Description: This sample implements the basic functions of ISP image output, H264/H265 encoding stream output, and JPEG image capture.
+Usage: Modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; run the sample directly, and H264/H265/JPEG stream files will be generated in the /tmp directory by default.
+
+2. sample-Encoder-jpeg.c
+Description: This sample implements the basic functions of ISP image output and JPEG encoding stream output.
+Usage: Modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; run the sample directly, and JPEG stream files will be generated in the /tmp directory by default.
+
+3. sample-Encoder-Input-yuv.c
+Description: This sample implements the function of encoding externally input NV12 images into H264/H265/JPEG streams.
+Usage: Copy the file res/640x360_f10.nv12 to the same directory as the executable file. The sample will read this file for encoding, and by default, it will generate H264/H265/JPEG stream files in the /tmp directory.
+
+4. sample-Encoder-MutiProcess.c
+Description: This sample implements the function of multi-process encoding.
+Usage: Copy the file res/640x360_f10.nv12 to the same directory as the executable files. Firstly, run sample-Encoder-video as the main process. Then, run sample-Encoder-MutiProcess as the secondary process. Both the main and secondary processes can encode simultaneously, generating H264/H265/JPEG stream files in the /tmp directory.
+
+5. sample-Encoder-changeRes.c
+Description: This sample implements the function of switching the resolution of encoding channel 0.
+Usage: Modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; run the sample directly, and it will switch the resolution of channel 0, generating stream files with different resolutions in the /tmp directory by default.
+
+6. sample-Encoder-changeRcMode.c
+Description: This sample implements the function of dynamically switching the rate control mode.
+Usage: Modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; run the sample directly, and it will dynamically switch the rate control mode, generating H264/H265/JPEG stream files in the /tmp directory by default.
+
+7. sample-Encoder-video-Roi.c
+Description: This sample implements the function of dynamically configuring encoding ROI. It provides examples for both rectangular ROI and MAP ROI.
+Usage: Modify the sensor information, encoding channel details, and stream storage paths in sample-common.h; the sample uses rectangular ROI by default, and you can switch between rectangular ROI and MAP ROI through macro control. H264/H265 stream files will be generated in the /tmp directory by default.

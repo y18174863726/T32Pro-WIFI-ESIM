@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPC CONFIG</title>
+    <style>
+        /* 全局样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* 容器样式 */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 30px);
+        }
+        
+        /* 页眉样式 */
+        header {
+            text-align: center;
+            padding: 4px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            margin-bottom: 4px;
+        }
+        
+        h1 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            color: #2c6fbb;
+        }
+        
+        /* 主内容区样式 */
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        /* 左侧导航栏样式 */
+        .nav-panel {
+            width: 400px;
+            background: white;
+            border-radius: 8px;
+            height: 800px;
+            overflow-y: auto;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .nav-section {
+            margin-bottom: 20px;
+        }
+        
+        .nav-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #2c6fbb;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .api-item {
+            background: #f8f9fa;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+            white-space: normal;
+            word-break: break-word;
+        }
+        
+        .api-item:hover {
+            background: #e7f1ff;
+            border-color: #b8daff;
+        }
+        
+        /* 右侧内容区样式 */
+        .content-panel {
+            flex: 1;
+            max-width: 1100px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        #api-title {
+            font-size: 1.2rem;
+            color: #2c6fbb;
+            margin-bottom: 5px;
+            white-space: normal;
+        }
+        
+        #api-desc {
+            color: #6c757d;
+            font-size: 1.0rem;
+            margin-bottom: 15px;
+            white-space: pre-wrap; /* 关键修改：保留空白并允许换行 */
+        }
+        
+        /* 表单区域样式 */
+        .form-container {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        
+        .form-desc {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background-color: #007bff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        /* 响应区域样式 */
+        .response-container {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .response-header h3 {
+            font-size: 1.1rem;
+            color: #2c6fbb;
+            font-weight: 500;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        #status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #dc3545;
+        }
+        
+        #response-content {
+            background: white;
+            border-radius: 4px;
+            padding: 15px;
+            height: 500px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            border: 1px solid rgba(0,0,0,0.05);
+            color: #495057;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 容器 -->
+    <div class="container">
+        <!-- 页眉 -->
+        <header>
+            <h1>API CTRL</h1>
+        </header>
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧导航栏 -->
+            <div class="nav-panel">
+                <div class="nav-section">
+                    <h3>SYSTEM</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('SYSTEM', 'IMP_System_Info')" class="api-item" id="SYSTEM_IMP_System_Info">系统信息 / Chip ID</div>
+                        <div onclick="selectAPI('SYSTEM', 'IMP_System_ReadReg32')" class="api-item" id="SYSTEM_IMP_System_ReadReg32">读取 32 位寄存器</div>
+                        <div onclick="selectAPI('SYSTEM', 'IMPDBG')" class="api-item" id="SYSTEM_IMPDBG">IMPDBG</div>
+                        <div onclick="selectAPI('SYSTEM', 'Change_Reslution')" class="api-item" id="SYSTEM_Change_Reslution">Change_Reslution</div>
+                        <div onclick="selectAPI('SYSTEM', 'Change_StreamType')" class="api-item" id="SYSTEM_Change_StreamType">Change_StreamType</div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <h3>OSD</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('OSD', 'ISP_OSD')" class="api-item" id="OSD_ISP_OSD">ISP_OSD</div>
+                        <div onclick="selectAPI('SYSTEM', 'LOGCAT')" class="api-item" id="SYSTEM_LOGCAT">LOGCAT</div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <h3>IRCUT</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('IRCUT', 'IRCUT_ENABLE')" class="api-item" id="IRCUT_IRCUT_ENABLE">IRCUT_ENABLE</div>
+                        <div onclick="selectAPI('IRCUT', 'DAYNIGHTMODE_AND_IRCUT')" class="api-item" id="IRCUT_DAYNIGHTMODE_AND_IRCUT">DAYNIGHTMODE_AND_IRCUT</div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <h3>IVS</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('IVS', 'IVS_ENABLE')" class="api-item" id="IVS_IVS_ENABLE">IVS_ENABLE</div>
+                        <div onclick="selectAPI('IVS', 'IVS_FPS')" class="api-item" id="IVS_IVS_FPS">IVS_FPS</div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <h3>ISP</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetSensorFPS')" class="api-item" id="ISP_IMP_ISP_Tuning_GetSensorFPS">IMP_ISP_Tuning_GetSensorFPS<br>IMP_ISP_Tuning_SetSensorFPS</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetBrightness')" class="api-item" id="ISP_IMP_ISP_Tuning_GetBrightness">IMP_ISP_Tuning_GetBrightness<br>IMP_ISP_Tuning_SetBrightness</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetISPRunningMode')" class="api-item" id="ISP_IMP_ISP_Tuning_GetISPRunningMode">IMP_ISP_Tuning_GetISPRunningMode<br>IMP_ISP_Tuning_SetISPRunningMode</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetHVFLIP')" class="api-item" id="ISP_IMP_ISP_Tuning_GetHVFLIP">IMP_ISP_Tuning_GetHVFLIP<br>IMP_ISP_Tuning_SetHVFLIP</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_SwitchBin')" class="api-item" id="ISP_IMP_ISP_Tuning_SwitchBin">IMP_ISP_Tuning_SwitchBin</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAEFlickerFlag')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAEFlickerFlag">IMP_ISP_Tuning_GetAntiFlickerAttr<br>IMP_ISP_Tuning_GetAEFlickerFlag</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAutoZoom')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAutoZoom">IMP_ISP_Tuning_GetAutoZoom<br>IMP_ISP_Tuning_SetAutoZoom</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetModuleControl')" class="api-item" id="ISP_IMP_ISP_Tuning_GetModuleControl">IMP_ISP_Tuning_GetModuleControl<br>IMP_ISP_Tuning_SetModuleControl</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetModule_Ratio')" class="api-item" id="ISP_IMP_ISP_Tuning_GetModule_Ratio">IMP_ISP_Tuning_GetModule_Ratio<br>IMP_ISP_Tuning_SetModule_Ratio</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetWdrOutputMode')" class="api-item" id="ISP_IMP_ISP_Tuning_GetWdrOutputMode">IMP_ISP_Tuning_GetWdrOutputMode<br>IMP_ISP_Tuning_SetWdrOutputMode</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_GetFrameDrop')" class="api-item" id="ISP_IMP_ISP_GetFrameDrop">IMP_ISP_GetFrameDrop<br>IMP_ISP_SetFrameDrop</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeExprInfo')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeExprInfo">IMP_ISP_Tuning_GetAeExprInfo<br>IMP_ISP_Tuning_SetAeExprInfo</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetGammaAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetGammaAttr">IMP_ISP_Tuning_GetGammaAttr<br>IMP_ISP_Tuning_GetGammaAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeTargetAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeTargetAttr">IMP_ISP_Tuning_GetAeTargetAttr<br>IMP_ISP_Tuning_SetAeTargetAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetCCMAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetCCMAttr">IMP_ISP_Tuning_GetCCMAttr<br>IMP_ISP_Tuning_SetCCMAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetISPCSCAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetISPCSCAttr">IMP_ISP_Tuning_GetISPCSCAttr<br>IMP_ISP_Tuning_SetISPCSCAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeStartAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeStartAttr">IMP_ISP_Tuning_GetAeStartAttr<br>IMP_ISP_Tuning_SetAeStartAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbAttr">IMP_ISP_Tuning_GetAwbAttr<br>IMP_ISP_Tuning_SetAwbAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeLightCompensation')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeLightCompensation">IMP_ISP_Tuning_GetAeLightCompensation<br>IMP_ISP_Tuning_SetAeLightCompensation</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbGlobalStatistics')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbGlobalStatistics">IMP_ISP_Tuning_GetAwbGlobalStatistics</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbStatistics')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbStatistics">IMP_ISP_Tuning_GetAwbStatistics</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeWeight')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeWeight">IMP_ISP_Tuning_GetAeWeight<br>IMP_ISP_Tuning_SetAeWeight</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeExpList')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeExpList">IMP_ISP_Tuning_GetAeExpList<br>IMP_ISP_Tuning_SetAeExpList</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_GetSensorRegister')" class="api-item" id="ISP_IMP_ISP_GetSensorRegister">IMP_ISP_GetSensorRegister<br>IMP_ISP_SetSensorRegister</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetSensorAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetSensorAttr">IMP_ISP_Tuning_GetSensorAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_HB_GetAttr')" class="api-item" id="ISP_IMP_ISP_HB_GetAttr">IMP_ISP_HB_GetAttr<br>IMP_ISP_HB_SetAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_SetScalerLv')" class="api-item" id="ISP_IMP_ISP_Tuning_SetScalerLv">IMP_ISP_Tuning_SetScalerLv</div>  
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_GetCsccrMode')" class="api-item" id="ISP_IMP_ISP_GetCsccrMode">IMP_ISP_GetCsccrMode<br>IMP_ISP_SetCsccrMode</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAFMetricesInfo')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAFMetricesInfo">IMP_ISP_Tuning_GetAFMetricesInfo</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeOnlyReadAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeOnlyReadAttr">IMP_ISP_Tuning_GetAeOnlyReadAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAeStatistics')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAeStatistics">IMP_ISP_Tuning_GetAeStatistics</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAfWeight')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAfWeight">IMP_ISP_Tuning_GetAfWeight<br>IMP_ISP_Tuning_SetAfWeight</div> 
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbWeight')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbWeight">IMP_ISP_Tuning_GetAwbWeight<br>IMP_ISP_Tuning_SetAwbWeight</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbCtTrendOffset')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbCtTrendOffset">IMP_ISP_Tuning_GetAwbCtTrendOffset<br>IMP_ISP_Tuning_SetAwbCtTrendOffset</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetFaceAeWeiget')" class="api-item" id="ISP_IMP_ISP_Tuning_GetFaceAeWeiget">IMP_ISP_Tuning_GetFaceAeWeiget<br>IMP_ISP_Tuning_SetFaceAeWeiget</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAwbOnlyReadAttr')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAwbOnlyReadAttr">IMP_ISP_Tuning_GetAwbOnlyReadAttr</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetFaceAe')" class="api-item" id="ISP_IMP_ISP_Tuning_GetFaceAe">IMP_ISP_Tuning_GetFaceAe<br>IMP_ISP_Tuning_SetFaceAe</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetFaceAeLuma')" class="api-item" id="ISP_IMP_ISP_Tuning_GetFaceAeLuma">IMP_ISP_Tuning_GetFaceAeLuma</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetFaceAwb')" class="api-item" id="ISP_IMP_ISP_Tuning_GetFaceAwb">IMP_ISP_Tuning_GetFaceAwb<br>IMP_ISP_Tuning_SetFaceAwb</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_SetTmoFaceae')" class="api-item" id="ISP_IMP_ISP_Tuning_SetTmoFaceae">IMP_ISP_Tuning_SetTmoFaceae</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetAfStatistics')" class="api-item" id="ISP_IMP_ISP_Tuning_GetAfStatistics">IMP_ISP_Tuning_GetAfStatistics</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_Tuning_GetStatisConfig')" class="api-item" id="ISP_IMP_ISP_Tuning_GetStatisConfig">IMP_ISP_Tuning_GetStatisConfig<br>IMP_ISP_Tuning_SetStatisConfig</div>
+                        <div onclick="selectAPI('ISP', 'IMP_ISP_StartNightMode')" class="api-item" id="ISP_IMP_ISP_StartNightMode">IMP_ISP_StartNightMode</div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <h3>VIDEO_ENCODER</h3>
+                    <div style="display:grid;gap:6px;">
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnAttrRcMode')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnAttrRcMode">IMP_Encoder_GetChnAttrRcMode<br>IMP_Encoder_SetChnAttrRcMode</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnFrmRate')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnFrmRate">IMP_Encoder_GetChnFrmRate<br>IMP_Encoder_SetChnFrmRate</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetGOPSize')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetGOPSize">IMP_Encoder_GetGOPSize<br>IMP_Encoder_SetGOPSize</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnQpBounds')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnQpBounds">IMP_Encoder_GetChnQpBounds<br>IMP_Encoder_SetChnQpBounds</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnQpBoundsPerFrame')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnQpBoundsPerFrame">IMP_Encoder_GetChnQpBoundsPerFrame<br>IMP_Encoder_SetChnQpBoundsPerFrame</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnMaxPictureSize')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnMaxPictureSize">IMP_Encoder_GetChnMaxPictureSize<br>IMP_Encoder_SetChnMaxPictureSize</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetChnBitRate')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetChnBitRate">IMP_Encoder_GetChnBitRate<br>IMP_Encoder_SetChnBitRate</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_GetJpegQp')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_GetJpegQp">IMP_Encoder_GetJpegQp<br>IMP_Encoder_SetJpegQp</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_RequestIDR')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_RequestIDR">RequestIDR</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetChnROI')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetChnROI">SetChnROI</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetChnMapRoi')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetChnMapRoi">SetChnMapRoi</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetH264Vui')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetH264Vui">H.264 VUI</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetH265Vui')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetH265Vui">H.265 VUI</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetGDRCfg')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetGDRCfg">GDR 配置 / 请求</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_RequestGDR')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_RequestGDR">RequestGDR</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_SetPskipCfg')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_SetPskipCfg">Pskip 配置 / 请求</div>
+                        <div onclick="selectAPI('VIDEO_ENCODER', 'IMP_Encoder_RequestPskip')" class="api-item" id="VIDEO_ENCODER_IMP_Encoder_RequestPskip">RequestPskip</div>
+                    </div>
+                </div>
+            </div>
+            <!-- 右侧内容区 -->
+            <div class="content-panel">
+                <div>
+                    <h2 id="api-title">SDK1.0.6 API TEST</h2>
+                    <p id="api-desc">点击左侧接口进行测试</p>
+                </div>
+                <!-- 表单区域 -->
+                <div id="form-container" class="form-container">
+                    <div id="form-content">
+                        <!-- 表单将通过JS动态生成 -->
+                    </div>
+                </div>
+                <!-- 响应区域 -->
+                <div class="response-container">
+                    <div class="response-header">
+                        <h3>API 响应</h3>
+                        <div class="status-indicator">
+                            <span>连接状态:</span>
+                            <div id="status-dot"></div>
+                            <span id="status-text">未连接</span>
+                        </div>
+                    </div>
+                    <div id="response-content">
+                        <!-- 响应将通过JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js?v=20260905-gpio-set-only"></script>
+    <script src="js/config.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+[zh]
+1. sample-IspOsd.c
+程序说明：该示例演示了如何使用ISP绘制OSD，支持贴图、画线、画框以及矩形遮挡功能。默认贴图文件为res/64x64_2.rgba，需放置于/mnt/res路径下。实际使用中，可根据需要将图形文件存放至其他路径，并同步修改sample中的路径配置。
+使用方法：
+- 修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等。
+- 确保贴图文件已正确放置在指定路径。
+- 配置相关参数，如OSD的位置、大小等。
+- 编译并运行sample程序。
+
+2. sample-OSD-2BIT.c
+程序说明：此示例展示了如何使用2bit模式进行OSD绘制，以有效节省内存占用。
+使用方法：
+- 修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等。
+- 无需额外配置，编译并运行sample程序即可启用2bit模式的OSD绘制功能。
+
+3. sample-OSD.c
+程序说明：该示例演示了主码流使用ISP绘制OSD，次码流使用IPU绘制OSD的实现方式。
+使用方法：
+- 修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等。
+- 编译并运行sample程序，系统将自动配置主次码流的OSD绘制。
+
+4. sample-IspOsd-Multipe.c
+程序说明：该示例演示了主码流使用ISP绘制OSD,示例一个区域绘制多行osd
+使用方法：
+- 修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等。
+- 编译并运行sample程序，系统将自动配置主码流的OSD绘制。
+
+
+[en]
+1. sample-IspOsd.c
+Description: This sample demonstrates how to draw OSD using the ISP, supporting functions such as image overlay, line drawing, box drawing, and rectangular occlusion. By default, the image file res/64x64_2.rgba should be placed under /mnt/res. The image path can be customized by updating the corresponding path in the sample code.
+Usage:
+- Modify the relevant sensor information, encoding channel information, stream storage information, etc. in sample-common.h
+- Ensure the image file is correctly placed in the specified path.
+- Configure related parameters such as position and size of the OSD.
+- Compile and run the sample program.
+
+2. sample-OSD-2BIT.c
+Description: This sample demonstrates how to draw OSD using the 2bit mode, which can effectively reduce memory usage.
+Usage:
+- Modify the relevant sensor information, encoding channel information, stream storage information, etc. in sample-common.h
+- No additional configuration is required. Simply compile and run the sample program to enable OSD drawing in 2bit mode.
+
+3. sample-OSD.c
+Description: This sample demonstrates how to draw OSD using ISP for the main stream and IPU for the secondary stream.
+Usage:
+- Modify the relevant sensor information, encoding channel information, stream storage information, etc. in sample-common.h
+- Compile and run the sample program, the system will automatically configure OSD drawing for both main and secondary streams.
+
+4. sample-IspOsd-Multipe.c
+Program Description: This example demonstrates the use of ISP to draw OSD on the main stream, showing how to draw multiple lines of OSD in one area.
+Usage:
+- Modify the sensor information, encoding channel information, and stream storage information in sample-common.h.
+- Compile and run the sample program, and the system will automatically configure OSD drawing for the main stream.

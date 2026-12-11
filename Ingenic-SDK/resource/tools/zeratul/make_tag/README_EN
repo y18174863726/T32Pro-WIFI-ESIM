@@ -1,0 +1,51 @@
+make_tag is a standalone tag package file, and its compilation relies entirely on the ./configure script.
+For detailed usage, execute ./configure --help to check supported options and instructions.
+Chinese version: README.
+
+#If there is only one camera in the device, for example, paired with GC2063.
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor_num=1 --i2c_num=1
+
+#If there are two cameras in the device, for example, paired with GC2063, GC2063s1.
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor1=gc2063s1 --sensor_num=2 --i2c_num=1
+
+#If you need multiple effect IQ, such as gc2063 corresponding to gc2063-RRJ007-1.bin, gc2063-RRJ007-2.bin, gc2063-RRJ007-3.bin, gc2063-RRJ007-4.bin, you can specify them like this.
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor_num=1 --i2c_num=1 --s0iq0=gc2063-RRJ007-1.bin --s0iq1=gc2063-RRJ007-2.bin --s0iq2=gc2063-RRJ007-3.bin --s0iq3=gc2063-RRJ007-4.bin
+
+#If there are 3 cameras in the device, and they are all gc2063, then the sequence should be gc2063, gc2063s1, gc2063s2.
+#gc2063 is the first camera, gc2063s1 is the second camera, gc2063s2 is the third camera.
+
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 -sensor1=gc2063s1 -sensor2=gc2063s2 --sensor_num=3 --i2c_num=2
+
+#If there are 4 cameras in the device, and they are all gc2063, then the sequence should be gc2063, gc2063s1, gc2063s2, gc2063s3.
+#gc2063 is the first camera, gc2063s1 is the second camera, gc2063s2 is the third camera, and gc2063s3 is the fourth camera.
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 -sensor1=gc2063s1 -sensor2=gc2063s2  -sensor3=gc2063s3 --sensor_num=4 --i2c_num=2
+
+#hvflip
+#How to use: add the tag ENV field hvflip_mode_s<N> to the ENVINFO of
+#tag_generator/build_tag_<soc>.sh, inside the senv;...;eenv; block, then run ./configure as
+#usual. <N> is the sensor index (0 ~ 3), the same order as --sensorN.
+#	0 = normal(default)	1 = H flip	2 = V flip	3 = H + V flip
+#For example, sensor0 flips both ways:
+#	ENVINFO="senv;[HW];...;sensor_num=${SENSOR_NUM};i2c_num=${I2C_NUM};hvflip_mode_s0=3;eenv;"
+#A value out of 0 ~ 3, or a sensor that has no set_hvflip_common, is reported at boot and
+#falls back to 0 (normal). The big core isp inherits the setting.
+#See "设置 sensor hvflip" in riscv/riscv_project_PRJ009/doc/T32 RISC-V调试使用指南.pdf.
+
+#ldc (PRJ009 only)
+#How to use, LDC is off by default:
+#	1. Turn it on in tag_generator/tag_generator.h:
+#		#define LDC_ENABLE	1
+#	2. Put the LDC table in sensor_ldc_bin/, and name it <sensor>-ldc-lut.bin,
+#	   <sensor> is the sensor name given to configure.
+#	3. Run ./configure as usual, tag.bin then carries the LDC table.
+#Example (--sensor0=sc431hai):
+#	cp sc431hai-ldc-lut.bin sensor_ldc_bin/
+#	./configure --soc=PRJ009VN --flash=NOR --sensor0=sc431hai --sensor_num=1 --i2c_num=1
+#Note: tag.bin grows by the LDC table. If it no longer fits the (tag) partition declared in
+#CMDLINE, the build warns "tag payload is ... but the (tag) partition ...". On PRJ009VN/NOR
+#with 1 ~ 2 sensors the tag itself is 452608 bytes, so 512K(tag) leaves only about 70K for the
+#compressed LDC table. Grow the (tag) entry of mtdparts, for example:
+#	256K(boot),512K(tag)	(before)
+#	256K(boot),728K(tag)	(after, either one)
+#	256K(boot),1M(tag)	(after, either one)
+#The kernel@ offset in BOOTINFO has to move with it, since kernel offset = boot size + tag size.

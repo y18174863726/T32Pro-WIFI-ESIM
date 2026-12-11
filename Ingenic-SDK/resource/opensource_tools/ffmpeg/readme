@@ -1,0 +1,10 @@
+# ffmpeg
+
+源码归档：`ffmpeg-4.4.5.tar.gz`。执行 `./compile.sh` 可使用现有 MIPS 工具链构建静态库。
+
+许可证：LGPL-2.1-or-later；源码包同时含 GPL 组件，当前脚本按 LGPL 配置。
+
+源码包：`ffmpeg-4.4.5.tar.gz`
+版本：`4.4.5`
+源码地址：https://gitee.com/mirrors/ffmpeg/repository/archive/n4.4.5.tar.gz
+SHA256：`ac372a9ae5f5c81e5dd47e5f6f5cc21fc94d6af7ac4297d4e78dbd6406bc62a9`

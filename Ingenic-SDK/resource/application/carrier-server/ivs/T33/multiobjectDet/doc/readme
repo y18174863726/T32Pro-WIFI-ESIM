@@ -1,0 +1,141 @@
+5.4.0/
+├── IVS
+│   ├── include
+│   │   └── ivs
+│   │       ├── ivs_common.h
+│   │       ├── ivs_inf_multiobjectDet.h
+│   │       └── ivs_interface.h
+│   ├── lib
+│   │   ├── glibc
+│   │   │   ├── libaie.a
+│   │   │   ├── libaie.so
+│   │   │   ├── libmultiobjectDet_inf.a
+│   │   │   ├── libmultiobjectDet_inf.so
+│   │   │   ├── liburanus_core.a
+│   │   │   ├── liburanus_core.so
+│   │   │   ├── liburanus_extend.a
+│   │   │   ├── liburanus_extend.so
+│   │   │   ├── liburanus_tensor.a
+│   │   │   └── liburanus_tensor.so
+│   │   └── uclibc
+│   │       ├── libaie.a
+│   │       ├── libaie.so
+│   │       ├── libmultiobjectDet_inf.a
+│   │       ├── libmultiobjectDet_inf.so
+│   │       ├── liburanus_core.a
+│   │       ├── liburanus_core.so
+│   │       ├── liburanus_extend.a
+│   │       ├── liburanus_extend.so
+│   │       ├── liburanus_tensor.a
+│   │       └── liburanus_tensor.so
+│   └── samples
+│       └── libivs_inf-samples
+│           ├── compare_data
+│           │   ├── 000000001000_w416_h224.nv12
+│           │   ├── 000000001000_w640_h360.nv12
+│           │   ├── cat_w640_h360.nv12
+│           │   ├── dog_w640_h360.nv12
+│           │   ├── personDog2_w640_h352.nv12
+│           │   ├── results
+│           │   ├── run.sh
+│           │   └── sample-multiobjectDet
+│           ├── Makefile
+│           ├── model
+│           │   └── multiobjectDet
+│           │       ├── PRJ007
+│           │       │   ├── glibc
+│           │       │   │   ├── facepersonvehiclepetparcelDet-1.2M.mgk
+│           │       │   │   ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │       │   │   ├── gestureDet-1.2M.mgk
+│           │       │   │   ├── personvehicleDet-800K-block-416.mgk
+│           │       │   │   ├── personvehicleDet-800K-block-480.mgk
+│           │       │   │   ├── personvehicleDet-800K-block.mgk
+│           │       │   │   ├── personvehicleDet-800K.mgk
+│           │       │   │   ├── personvehiclepetDet-800K.mgk
+│           │       │   │   └── personvehiclepetparcelDet-800K-block-480.mgk
+│           │       │   └── uclibc
+│           │       │       ├── facepersonvehiclepetparcelDet-1.2M.mgk
+│           │       │       ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │       │       ├── gestureDet-1.2M.mgk
+│           │       │       ├── personvehicleDet-800K-block-416.mgk
+│           │       │       ├── personvehicleDet-800K-block-480.mgk
+│           │       │       ├── personvehicleDet-800K-block.mgk
+│           │       │       ├── personvehicleDet-800K.mgk
+│           │       │       ├── personvehiclepetDet-800K.mgk
+│           │       │       └── personvehiclepetparcelDet-800K-block-480.mgk
+│           │       └── PRJ008
+│           │           ├── glibc
+│           │           │   ├── facepersonvehiclepetDet-800K.mgk
+│           │           │   ├── facepersonvehiclepetparcelDet-1.2M.mgk
+│           │           │   ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │           │   ├── gestureDet-1.2M.mgk
+│           │           │   ├── personvehicleDet-800K-block-416.mgk
+│           │           │   ├── personvehicleDet-800K-block-480.mgk
+│           │           │   ├── personvehicleDet-800K-block.mgk
+│           │           │   ├── personvehicleDet-800K.mgk
+│           │           │   ├── personvehiclepetDet-800K.mgk
+│           │           │   └── personvehiclepetparcelDet-800K-block-480.mgk
+│           │           └── uclibc
+│           │               ├── facepersonvehiclepetDet-800K.mgk
+│           │               ├── facepersonvehiclepetparcelDet-1.2M.mgk
+│           │               ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │               ├── gestureDet-1.2M.mgk
+│           │               ├── personvehicleDet-800K-block-416.mgk
+│           │               ├── personvehicleDet-800K-block-480.mgk
+│           │               ├── personvehicleDet-800K-block.mgk
+│           │               ├── personvehicleDet-800K.mgk
+│           │               ├── personvehiclepetDet-800K.mgk
+│           │               └── personvehiclepetparcelDet-800K-block-480.mgk
+│           ├── sample-common.c
+│           ├── sample-common.h
+│           └── sample-multiobjectDet.c
+└── MXU
+    ├── include
+    │   ├── core
+    │   │   ├── ccstats.h
+    │   │   ├── countnonzero.h
+    │   │   ├── mxu2_copy_bridge_compat.h
+    │   │   ├── mxu2_simd_copy.h
+    │   │   ├── mxu_core_c.h
+    │   │   ├── mxu_simd_c.h
+    │   │   ├── mxu_types_c.h
+    │   │   └── partition.h
+    │   ├── imgproc
+    │   │   ├── basic_ops.h
+    │   │   ├── contours.h
+    │   │   ├── fillpoly.h
+    │   │   ├── mxu_imgproc_c.h
+    │   │   └── mxu_types_c.h
+    │   ├── merge
+    │   │   ├── mergemove.h
+    │   │   ├── mxu_merge_c.h
+    │   │   └── mxu_types_c.h
+    │   ├── mxu.h
+    │   └── video
+    │       ├── mxu_tracker_c.h
+    │       └── mxu_tracking.h
+    └── lib
+        ├── glibc
+        │   ├── libmxu_contrib.a
+        │   ├── libmxu_contrib.so
+        │   ├── libmxu_core.a
+        │   ├── libmxu_core.so
+        │   ├── libmxu_imgproc.a
+        │   ├── libmxu_imgproc.so
+        │   ├── libmxu_merge.a
+        │   ├── libmxu_merge.so
+        │   ├── libmxu_video.a
+        │   └── libmxu_video.so
+        └── uclibc
+            ├── libmxu_contrib.a
+            ├── libmxu_contrib.so
+            ├── libmxu_core.a
+            ├── libmxu_core.so
+            ├── libmxu_imgproc.a
+            ├── libmxu_imgproc.so
+            ├── libmxu_merge.a
+            ├── libmxu_merge.so
+            ├── libmxu_video.a
+            └── libmxu_video.so
+
+26 directories, 112 files

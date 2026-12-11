@@ -1,0 +1,12 @@
+Workbench MCP 实测记录
+日期：2026-10-13
+设备：T32Pro vela板 单摄
+串口：COM5
+端点：serial:serial-service-local-termlink:COM5
+
+已遍历并对以下 22 个软件/组件目录分别通过 Workbench MCP autodev_termlink_command 发送 help，全部收到 matched=true 且板端返回 Usage：
+cJson curl dmalloc ffmpeg gdb iperf libfaac libmp4v2 libzlib mbedtls mtd_utils ncurses ntpclient openssl paho sysstat wpa_and_hostpad wpa_and_hostpad/hostapd wpa_and_hostpad/libnl wpa_and_hostpad/openssl wpa_and_hostpad/wpa_supplicant yaffs2_utils
+
+额外验证命令：showfps、showbitrate、nofps、nobitrate、showtimestamp、notimestamp，均收到板端成功响应。
+
+说明：COM5 当前连接的是 carrier-server 命令行，不是 Linux shell。上述验证确认 Workbench 串口和板端测试通道；各库的 smoke 二进制仍需通过产品既有部署方式放到板端后执行，不能把 carrier-server 命令结果冒充库 ABI 测试结果。

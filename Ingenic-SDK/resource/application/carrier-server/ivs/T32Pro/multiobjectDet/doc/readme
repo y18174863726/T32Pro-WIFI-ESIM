@@ -1,0 +1,128 @@
+5.4.0/
+├── IVS
+│   ├── include
+│   │   └── ivs
+│   │       ├── ivs_common.h
+│   │       ├── ivs_inf_multiobjectDet.h
+│   │       └── ivs_interface.h
+│   ├── lib
+│   │   ├── glibc
+│   │   │   ├── libaie.a
+│   │   │   ├── libaie.so
+│   │   │   ├── libmultiobjectDet_inf.a
+│   │   │   ├── libmultiobjectDet_inf.so
+│   │   │   ├── liburanus_core.a
+│   │   │   ├── liburanus_core.so
+│   │   │   ├── liburanus_extend.a
+│   │   │   ├── liburanus_extend.so
+│   │   │   ├── liburanus_tensor.a
+│   │   │   └── liburanus_tensor.so
+│   │   └── uclibc
+│   │       ├── libaie.a
+│   │       ├── libaie.so
+│   │       ├── libmultiobjectDet_inf.a
+│   │       ├── libmultiobjectDet_inf.so
+│   │       ├── liburanus_core.a
+│   │       ├── liburanus_core.so
+│   │       ├── liburanus_extend.a
+│   │       ├── liburanus_extend.so
+│   │       ├── liburanus_tensor.a
+│   │       └── liburanus_tensor.so
+│   └── samples
+│       └── libivs_inf-samples
+│           ├── Makefile
+│           ├── model
+│           │   └── multiobjectDet
+│           │       ├── glibc
+│           │       │   ├── facepersonvehicleDet-800K-block.mgk
+│           │       │   ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │       │   ├── fireworks_det.mgk
+│           │       │   ├── gestureDet-1.2M.mgk
+│           │       │   ├── personvehicleDet-2.4M.mgk
+│           │       │   ├── personvehicleDet-800K-1280.mgk
+│           │       │   ├── personvehicleDet-800K-352.mgk
+│           │       │   ├── personvehicleDet-800K.mgk
+│           │       │   ├── personvehiclepetDet-2.4M.mgk
+│           │       │   ├── personvehiclepetDet-800K-352.mgk
+│           │       │   ├── personvehiclepetDet-800K.mgk
+│           │       │   └── personvehiclepetparcelDet-1.2M.mgk
+│           │       └── uclibc
+│           │           ├── facepersonvehicleDet-800K-block.mgk
+│           │           ├── facepersonvehiclepetparcelDet-6.3M.mgk
+│           │           ├── fireworks_det.mgk
+│           │           ├── gestureDet-1.2M.mgk
+│           │           ├── personvehicleDet-2.4M.mgk
+│           │           ├── personvehicleDet-800K-1280.mgk
+│           │           ├── personvehicleDet-800K-352.mgk
+│           │           ├── personvehicleDet-800K.mgk
+│           │           ├── personvehiclepetDet-2.4M.mgk
+│           │           ├── personvehiclepetDet-800K-352.mgk
+│           │           ├── personvehiclepetDet-800K.mgk
+│           │           └── personvehiclepetparcelDet-1.2M.mgk
+│           ├── sample-common.c
+│           ├── sample-common.h
+│           └── sample-multiobjectDet.c
+└── MXU
+    ├── include
+    │   ├── core
+    │   │   ├── ccstats.h
+    │   │   ├── countnonzero.h
+    │   │   ├── mxu2_copy_bridge_compat.h
+    │   │   ├── mxu2_simd_copy.h
+    │   │   ├── mxu_core_c.h
+    │   │   ├── mxu_simd_c.h
+    │   │   ├── mxu_types_c.h
+    │   │   ├── mxu_v1v_runtime.h
+    │   │   └── partition.h
+    │   ├── imgproc
+    │   │   ├── basic_ops.h
+    │   │   ├── contours.h
+    │   │   ├── fillpoly.h
+    │   │   ├── mxu_imgproc_c.h
+    │   │   └── mxu_types_c.h
+    │   ├── merge
+    │   │   ├── mergemove.h
+    │   │   ├── mergemove.h.bak-ring
+    │   │   ├── mxu_merge_c.h
+    │   │   └── mxu_types_c.h
+    │   ├── mxu.h
+    │   ├── tnpu_base.h
+    │   ├── tnpu_bo.h
+    │   ├── tnpu_ioctl.h
+    │   └── video
+    │       ├── mxu_tracker_c.h
+    │       ├── mxu_tracker_v1v.h
+    │       └── mxu_tracking.h
+    ├── lib
+    │   ├── glibc
+    │   │   ├── libaie.a
+    │   │   ├── libaie.so
+    │   │   ├── libmxu_contrib.a
+    │   │   ├── libmxu_contrib.so
+    │   │   ├── libmxu_core.a
+    │   │   ├── libmxu_core.so
+    │   │   ├── libmxu_imgproc.a
+    │   │   ├── libmxu_imgproc.so
+    │   │   ├── libmxu_merge.a
+    │   │   ├── libmxu_merge.so
+    │   │   ├── libmxu_video.a
+    │   │   └── libmxu_video.so
+    │   └── uclibc
+    │       ├── libaie.a
+    │       ├── libaie.so
+    │       ├── libmxu_contrib.a
+    │       ├── libmxu_contrib.so
+    │       ├── libmxu_core.a
+    │       ├── libmxu_core.so
+    │       ├── libmxu_imgproc.a
+    │       ├── libmxu_imgproc.so
+    │       ├── libmxu_merge.a
+    │       ├── libmxu_merge.so
+    │       ├── libmxu_video.a
+    │       └── libmxu_video.so
+    └── nlibc
+        └── lib
+            ├── libtnpu_c.a
+            └── libtnpu_c.so
+
+23 directories, 102 files

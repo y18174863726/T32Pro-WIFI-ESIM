@@ -1,0 +1,17 @@
+[cn]
+1. sample-IVS-unbind-base-move.c
+程序说明：该程序实现通过非绑定方式获取非直通通道YUV数据，并送给基本移动检测算法检查，并把结果打印到串口。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、通道分辨率信息等，修该sample-IVS-unbind-base-move.c中抓YUV数据和算法检测通道；直接运行程序，默认不打印算法结果，可在程序入参开启。
+
+2. sample-IVS-unbind-move.c
+程序说明：该程序实现通过非绑定方式获取非直通通道YUV数据，并送给移动检测算法检查，并把结果打印到串口。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、通道分辨率信息等，修该sample-IVS-unbind-base-move.c中抓YUV数据和算法检测通道；直接运行程序，默认在串口打印算法结果。
+
+[en]
+1. sample-IVS-unbind-base-move.c
+Program Description: This program obtains YUV data from non-pass-through channels through a non-binding method, sends it to the base motion detection algorithm for inspection, and prints the results to the serial port.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, algorithm results are not printed by default and can be enabled via program arguments.
+
+2. sample-IVS-unbind-move.c
+Program Description: This program obtains YUV data from non-pass-through channel through a non-binding method, sends it to the motion detection algorithm for inspection, and prints the results to the serial port.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and the algorithm results will be printed to the serial port by default.

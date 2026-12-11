@@ -1,0 +1,168 @@
+[cn]
+1、sample-Ai.c
+程序说明：获取模拟mic录音数据。
+使用方法：直接运行。
+
+2、sample-Ai-AEC.c
+程序说明：模拟mic配合喇叭获取回音消除数据。
+使用方法：直接运行。
+
+3、sample-Ai-Ref.c
+程序说明：模拟mic配合喇叭获取音频参考帧数据。
+使用方法：直接运行。
+
+4、sample-Ao.c
+程序说明：通过喇叭播放指定音频数据。
+使用方法：直接运行。
+
+5、sample-Audio.c
+程序说明：音频编解码测试。
+使用方法：直接运行。
+
+6、sample-dmic-aec.c
+程序说明：数字mic配合喇叭获取回音消除数据。
+使用方法：直接运行。
+
+7、sample-dmic.c
+程序说明：获取数字mic录音数据（支持1 2 4 chn）。
+使用方法：直接运行。
+
+8、sample-dmic-ref.c
+程序说明：数字mic配合喇叭获取音频参考帧数据。
+使用方法：直接运行。
+
+9、sample-Audio-Algo-voxa.c
+程序说明：Voxa 客户使用示例。sample 可以选择对讲、单独监听或单独放音。
+使用方法：
+	`--mode duplex`：对讲/AEC，必须配合 `--play` 提供 AO 参考 PCM；默认模式。
+	`--mode record`：单独监听/录音增强，使用 `--out` 保存处理后的输入数据。
+	`--mode playback`：单独放音增强，使用 `--play` 播放 PCM；处理后的播放数据通过 `impdbg --voxa_dump_playback` 抓取。
+	`--input amic` 或 `--input dmic` 选择输入源，默认使用 AMIC；Playback 只使用 AO，不依赖输入源。
+	当前 Voxa 算法按单通道 16-bit PCM 使用，DMIC 模式固定配置 `chnCnt=1`。
+	`--sample-rate 8000` 或 `--sample-rate 16000` 选择采样率，默认 16000；输入 PCM 必须使用相同采样率。
+	普通 `duplex` 和 `record` 模式默认运行 20 秒；`--aec-aging` 持续运行到 Ctrl+C。老化模式默认不保存输出，使用 `--out` 或 `--save-out` 保存。
+	`--ai-vol n`、`--ai-gain n`、`--ao-vol n`、`--ao-gain n` 设置输入/输出音量和增益。
+	`--hdr` 打开 HDR；`--vad` 打开 VAD 并读取结果；`--vi` 保存 Duplex VI；`--metrics` 定期打印 Metrics。
+	在线调参使用 `impdbg --voxa_tuning_start 1` 开启，调试结束使用 `impdbg --voxa_tuning_start 0` 关闭。
+	PCM 抓取一次只选择一个已运行的 pipeline，达到指定 SDK 帧数后自动结束：
+		`impdbg --voxa_dump_duplex 500 /tmp`：生成 `voxa_duplex_far.pcm`、`voxa_duplex_near.pcm`、`voxa_duplex_filter.pcm`。
+		`impdbg --voxa_dump_record 500 /tmp`：生成 `voxa_record_source.pcm`、`voxa_record_target.pcm`。
+		`impdbg --voxa_dump_playback 500 /tmp`：生成 `voxa_playback_source.pcm`、`voxa_playback_target.pcm`。
+	示例：
+		`./sample-Audio-Algo-voxa --mode duplex --sample-rate 16000 --play ./voxa_play.pcm --out ./voxa_duplex_output.pcm`
+		`./sample-Audio-Algo-voxa --mode duplex --input dmic --sample-rate 16000 --play ./voxa_play.pcm --out ./voxa_dmic_duplex_output.pcm`
+		`./sample-Audio-Algo-voxa --mode record --out ./voxa_record_output.pcm`
+		`./sample-Audio-Algo-voxa --mode record --input dmic --out ./voxa_dmic_record_output.pcm`
+		`./sample-Audio-Algo-voxa --mode playback --play ./voxa_play.pcm`
+		`./sample-Audio-Algo-voxa --mode duplex --aec-aging --play ./voxa_play.pcm --ai-gain 20 --ao-vol 70 &`
+
+
+音频通用配置说明：
+接口位置：
+	所有API的详细说明请参阅头文件：include/api/imp/或include/api/imp/。
+
+采样率设置：
+	amic支持以下采样率（单位：Hz）：8000、12000、16000、24000、32000、44100、48000、96000。
+	dmic支持以下采样率（单位：Hz）：8000、16000、48000。
+
+声道模式选择：
+	amic支持两种模式：单声道（mono）、立体声（stereo）。
+	dmic支持三种模式：单声道、双声道、四声道。
+
+每帧采样点数计算：
+	numperfrm（每帧采样数）= 采样率 × 40毫秒。示例：48kHz采样率下，每帧包含1920个采样点（48000 × 0.04）
+
+输入音量调节：
+	vol范围： [-30, 120],其中-30表示静音，120 表示将声音放大30dB（每步进0.5dB），60 为音量临界点（0dB增益）。
+	again范围：[0~31]，12 为临界值（步进1.5dB），<12时：每减小1，增益降低1.5dB，>12时：每增加1，增益提升1.5dB。
+
+[en]
+1、sample-Ai.c
+Description：Captures audio recording data from analog microphones.
+Usage：Run directly.
+
+2、sample-Ai-AEC.c
+Description：Performs acoustic echo cancellation (AEC) using analog microphones and speaker output.
+Usage：Run directly.
+
+3、sample-Ai-Ref.c
+Description：Captures audio reference frame data using analog microphones and speaker output.
+Usage：Run directly.
+
+4、sample-Ao.c
+Description：Plays specified audio data through the speaker.
+Usage：Run directly.
+
+5、sample-Audio.c
+Description：Tests audio encoding and decoding functionality.
+Usage：Run directly.
+
+6、sample-dmic-aec.c
+Description：Performs acoustic echo cancellation (AEC) using digital microphones and speaker output.
+Usage：Run directly.
+
+7、sample-dmic.c
+Description：Captures audio recording data from digital microphones (supports 1, 2, or 4 channels).
+Usage：Run directly.
+
+8、sample-dmic-ref.c
+Description：Captures audio reference frame data using digital microphones and speaker output.
+Usage：Run directly.
+
+9、sample-Audio-Algo-voxa.c
+Description：Customer-facing Voxa sample. The sample supports Duplex, Record and Playback modes.
+Usage：
+	`--mode duplex`: intercom/AEC mode. Requires `--play` to provide the AO reference PCM; this is the default.
+	`--mode record`: standalone recording enhancement. Use `--out` to save the processed input.
+	`--mode playback`: standalone playback enhancement. Use `--play`; capture processed playback with `impdbg --voxa_dump_playback`.
+	Use `--input amic` or `--input dmic` to select the input source; AMIC is the default. Playback uses AO only and does not depend on the input source.
+	The current Voxa algorithm uses mono 16-bit PCM. DMIC mode configures `chnCnt=1`.
+	Use `--sample-rate 8000` or `--sample-rate 16000`; default is 16000. Input PCM must use the same sample rate.
+	Normal `duplex` and `record` modes run for 20 seconds. Use `--aec-aging` to run until Ctrl+C. Aging does not save output unless `--out` or `--save-out` is specified.
+	Use `--ai-vol n`, `--ai-gain n`, `--ao-vol n` and `--ao-gain n` for input/output volume and gain.
+	Use `--hdr` for HDR, `--vad` for VAD result queries, `--vi` to save Duplex VI, and `--metrics` to print periodic Metrics.
+	Start online tuning with `impdbg --voxa_tuning_start 1` and stop it with `impdbg --voxa_tuning_start 0` after debugging.
+	Select one running pipeline per PCM dump. The dump stops automatically after the requested SDK frame count:
+		`impdbg --voxa_dump_duplex 500 /tmp`: creates `voxa_duplex_far.pcm`, `voxa_duplex_near.pcm`, `voxa_duplex_filter.pcm`.
+		`impdbg --voxa_dump_record 500 /tmp`: creates `voxa_record_source.pcm`, `voxa_record_target.pcm`.
+		`impdbg --voxa_dump_playback 500 /tmp`: creates `voxa_playback_source.pcm`, `voxa_playback_target.pcm`.
+	Examples:
+		`./sample-Audio-Algo-voxa --mode duplex --sample-rate 16000 --play ./voxa_play.pcm --out ./voxa_duplex_output.pcm`
+		`./sample-Audio-Algo-voxa --mode duplex --input dmic --sample-rate 16000 --play ./voxa_play.pcm --out ./voxa_dmic_duplex_output.pcm`
+		`./sample-Audio-Algo-voxa --mode record --out ./voxa_record_output.pcm`
+		`./sample-Audio-Algo-voxa --mode record --input dmic --out ./voxa_dmic_record_output.pcm`
+		`./sample-Audio-Algo-voxa --mode playback --play ./voxa_play.pcm`
+		`./sample-Audio-Algo-voxa --mode duplex --aec-aging --play ./voxa_play.pcm --ai-gain 20 --ao-vol 70 &`
+
+
+General Audio Configuration Specifications
+Interface Location:
+For detailed API documentation, please refer to the header files:
+	include/api/imp/ or include/api/imp/.
+
+Sample Rate Settings:
+	AMIC (Analog Microphone) supports the following sample rates (Hz):
+		8000, 12000, 16000, 24000, 32000, 44100, 48000, 96000.
+	DMIC (Digital Microphone) supports the following sample rates (Hz):
+			8000, 16000, 48000.
+
+Channel Mode Selection:
+	AMIC supports two modes:
+			Mono (single-channel), Stereo (dual-channel).
+	DMIC supports three modes:
+			Mono, Dual-channel, Four-channel.
+
+Frame Size Calculation:
+	numperfrm (Samples per frame) = Sample Rate × 40ms.
+	Example: At 48kHz, each frame contains 1920 samples (48000 × 0.04).
+
+Input Volume Control:
+	Digital Volume (vol): Range [-30, 120]
+		-30: Mute
+		120: Amplifies sound by 30dB (0.5dB per step)
+		60: Critical point (0dB gain, unity volume)
+
+	Analog Gain (again): Range [0~31]
+		12: Critical value (1.5dB per step)
+		<12: Decrease by 1 → Reduce gain by 1.5dB
+		>12: Increase by 1 → Boost gain by 1.5dB

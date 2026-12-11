@@ -1,0 +1,512 @@
+if SOC_PRJ
+
+config SYS_DCACHE_SIZE
+    default 32768    #(32K)
+
+config SYS_DCACHE_LINE_SIZE
+    default 32
+
+config SYS_DCACHE_WAYS
+    default 8
+
+config SYS_ICACHE_SIZE
+    default 32768    #(32K)
+
+config SYS_ICACHE_LINE_SIZE
+    default 32
+
+config SYS_ICACHE_WAYS
+        default 8
+
+config SYS_SCACHE_SIZE
+    default 131072    #(128K)
+
+config SYS_SCACHE_LINE_SIZE
+        default 32
+
+config SYS_SCACHE_WAYS
+        default 8
+
+config BOARD_SCACHE
+    def_bool y
+
+config SPL_TEXT_BASE
+    default 0x80001000
+
+config SPL_BSS_START_ADDR
+    default 0x8001f000
+
+config SPL_SIZE_LIMIT
+    hex
+    default 0x19000 #(100K)
+
+config MAX_MEM_SIZE
+    int
+    default 256
+
+config SYS_TEXT_BASE
+        hex
+    default 0x80400000
+
+
+config SOCID_ADDRESS
+        hex
+    default 0xb300002c
+
+config SOCID_PRJ007
+        hex
+    default 0x10032004
+
+config SOCID_PRJ008
+        hex
+    default 0x10033004
+
+config SOCID_PRJ009
+        hex
+    default 0x10032005
+
+config EXCLK_HZ
+        int
+    default 24000000
+
+
+
+choice
+    prompt "PRJ SoC Select"
+    default PRJ008
+
+config PRJ007
+        bool "PRJ007 Series"
+
+config PRJ008
+        bool "PRJ008 Series"
+
+config PRJ009
+        bool "PRJ009 Series"
+endchoice
+
+choice
+    prompt "PRJ SoC Type Select"
+    default PRJ_NQ
+
+config PRJ_N
+        bool "PRJ-N"
+        depends on PRJ008
+
+config PRJ_NQ
+        bool "PRJ-NQ"
+        depends on PRJ007
+
+config PRJ_ZN
+        bool "PRJ-ZN"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+config PRJ_VN
+        bool "PRJ-VN"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+config PRJ_VNP
+        bool "PRJ-VNP"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+config PRJ_XQ
+        bool "PRJ-XQ"
+        depends on PRJ007
+
+config PRJ_ZX
+        bool "PRJ-ZX"
+        depends on PRJ009 || PRJ007
+
+config PRJ_VX
+        bool "PRJ-VX"
+        depends on PRJ009 || PRJ007
+
+config PRJ_L
+        bool "PRJ-L"
+        depends on PRJ008
+
+config PRJ_DL
+        bool "PRJ-DL"
+        depends on PRJ008
+
+config PRJ_LQ
+        bool "PRJ-LQ"
+        depends on PRJ007
+
+config PRJ_ZL
+        bool "PRJ-ZL"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+config PRJ_VL
+        bool "PRJ-VL"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+config PRJ_A
+        bool "PRJ-A"
+        depends on PRJ009 || PRJ008 || PRJ007
+
+endchoice
+
+
+config DDR_PARAMS_STRUCT
+    bool "Support multiple DDR (Dynamic Random Access Memory) types"
+    def_bool y
+
+menu "DDR Training Config"
+    comment "Select training method(s)"
+
+config DDR_SOFT_TRAIN
+    bool "SOFT_TRAIN"
+
+config DDR_HARDWARE_TRAIN
+    bool "HARDWARE_TRAIN"
+
+config DDRP_ODT_DQ_DRIVER_TEST
+    bool "DDR ODT/DQ driver strength interactive test"
+    depends on SPL_SERIAL
+    help
+      Enable interactive input of <odt> <cmd> <clk> <dq> <rtt> <dic>
+      during DDR initialization.
+endmenu
+
+choice
+    prompt "DDR Bus Mode"
+    default DDRC_FULL_BUS
+
+config DDRC_FULL_BUS
+    bool "Full bus: one x16 or dual x8"
+
+config DDRC_HALF_BUS
+    bool "Half bus: one x8, DQ0-DQ7 only"
+endchoice
+
+choice
+    prompt "DDR Chip Select"
+    default DDR3_1G_1066
+
+config DDR3_1G_1066
+    bool "DDR3 1Gbit 1066MHz (W631GU6NG / NK5CC64M16HQ3)"
+    depends on DDRC_FULL_BUS
+
+config DDR3_1G_933
+    bool "DDR3 1Gbit 933MHz"
+    depends on DDRC_FULL_BUS
+
+config DDR3_2G_X16_2133
+    bool "DDR3 2Gbit 1066MHz"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_4G_933
+    bool "DDR3 4Gbit 933MHz"
+    depends on DDRC_FULL_BUS
+
+config DDR3_8G_933
+    bool "DDR3 8Gbit 933MHz"
+    depends on DDRC_FULL_BUS
+
+config DDR2_512M_667
+    bool "DDR2 512Mbit 667MHz (W9751V6NG / M14D5121632A)"
+    depends on DDRC_FULL_BUS
+
+config DDR2_256M_667
+    bool "DDR2 256Mbit 667MHz (M14D2561616A)"
+    depends on DDRC_FULL_BUS
+
+config LPDDR3_1G_800
+    bool "LPDDR3 1Gbit 800MHz (W63AH6N2B-BJ)"
+    depends on DDRC_FULL_BUS
+
+config LPDDR3_1G_1066
+    bool "LPDDR3 1Gbit 1066MHz (ESMT 25NM)"
+    depends on DDRC_FULL_BUS
+
+config DDR3_512M_X16_800
+    bool "External DDR3 512Mbit x16 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X16_1066
+    bool "External DDR3 512Mbit x16 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X16_1333
+    bool "External DDR3 512Mbit x16 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X16_1600
+    bool "External DDR3 512Mbit x16 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X16_1866
+    bool "External DDR3 512Mbit x16 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X16_2133
+    bool "External DDR3 512Mbit x16 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_800
+    bool "External DDR3 1Gbit x16 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_1066
+    bool "External DDR3 1Gbit x16 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_1333
+    bool "External DDR3 1Gbit x16 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_1600
+    bool "External DDR3 1Gbit x16 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_1866
+    bool "External DDR3 1Gbit x16 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X16_2133
+    bool "External DDR3 1Gbit x16 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_800
+    bool "External DDR3 2Gbit x16 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_1066
+    bool "External DDR3 2Gbit x16 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_1333
+    bool "External DDR3 2Gbit x16 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_1600
+    bool "External DDR3 2Gbit x16 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_1866
+    bool "External DDR3 2Gbit x16 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X16_2133
+    bool "External DDR3 2Gbit x16 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_800
+    bool "External DDR3 512Mbit x8 800MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1066
+    bool "External DDR3 512Mbit x8 1066MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1333
+    bool "External DDR3 512Mbit x8 1333MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1600
+    bool "External DDR3 512Mbit x8 1600MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1866
+    bool "External DDR3 512Mbit x8 1866MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_2133
+    bool "External DDR3 512Mbit x8 2133MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_800
+    bool "External DDR3 1Gbit x8 800MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1066
+    bool "External DDR3 1Gbit x8 1066MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1333
+    bool "External DDR3 1Gbit x8 1333MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1600
+    bool "External DDR3 1Gbit x8 1600MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1866
+    bool "External DDR3 1Gbit x8 1866MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_2133
+    bool "External DDR3 1Gbit x8 2133MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_800
+    bool "External DDR3 2Gbit x8 800MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1066
+    bool "External DDR3 2Gbit x8 1066MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1333
+    bool "External DDR3 2Gbit x8 1333MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1600
+    bool "External DDR3 2Gbit x8 1600MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1866
+    bool "External DDR3 2Gbit x8 1866MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_2133
+    bool "External DDR3 2Gbit x8 2133MT/s"
+    depends on DDRC_HALF_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_800_DUAL
+    bool "External DDR3 512Mbit dual x8 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1066_DUAL
+    bool "External DDR3 512Mbit dual x8 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1333_DUAL
+    bool "External DDR3 512Mbit dual x8 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1600_DUAL
+    bool "External DDR3 512Mbit dual x8 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_1866_DUAL
+    bool "External DDR3 512Mbit dual x8 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_512M_X8_2133_DUAL
+    bool "External DDR3 512Mbit dual x8 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_800_DUAL
+    bool "External DDR3 1Gbit dual x8 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1066_DUAL
+    bool "External DDR3 1Gbit dual x8 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1333_DUAL
+    bool "External DDR3 1Gbit dual x8 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1600_DUAL
+    bool "External DDR3 1Gbit dual x8 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_1866_DUAL
+    bool "External DDR3 1Gbit dual x8 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_1G_X8_2133_DUAL
+    bool "External DDR3 1Gbit dual x8 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_800_DUAL
+    bool "External DDR3 2Gbit dual x8 800MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1066_DUAL
+    bool "External DDR3 2Gbit dual x8 1066MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1333_DUAL
+    bool "External DDR3 2Gbit dual x8 1333MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1600_DUAL
+    bool "External DDR3 2Gbit dual x8 1600MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_1866_DUAL
+    bool "External DDR3 2Gbit dual x8 1866MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+config DDR3_2G_X8_2133_DUAL
+    bool "External DDR3 2Gbit dual x8 2133MT/s"
+    depends on DDRC_FULL_BUS
+    select DDR_TYPE_DDR3
+
+endchoice
+
+config DDR_TYPE_DDR3
+    bool
+    default y if DDR3_1G_1066 || DDR3_1G_933 || DDR3_4G_933 || DDR3_8G_933
+
+config DDR_TYPE_DDR2
+    bool
+    default y if DDR2_512M_667 || DDR2_256M_667
+
+config DDR_TYPE_LPDDR3
+    bool
+    default y if LPDDR3_1G_800 || LPDDR3_1G_1066
+
+
+
+source "board/ingenic/PRJ/Kconfig"
+
+endif

@@ -1,0 +1,23 @@
+We provide automated script compilation. After the compilation is completed, the library will be generated in the install directory under the current path.
+
+sh complier.sh
+
+启用源码自带 self-test 程序：
+
+MBEDTLS_SELF_TEST=1 sh complier.sh
+
+or you want to deal yourself , see tar usage and complier usage
+usage:
+	tar -xf mbedtls-2.25.0.tar.gz
+	cd mbedtls-2.25.0/ 
+	patch -p1 < ../mbedtls_hw.patch
+
+complier:
+	libshare:
+		make clean;make --trace CC=mips-linux-uclibc-gnu-gcc CFLAGS="-mmxu2 -I$PWD/configs -DMBEDTLS_CONFIG_FILE='<config_2.25.h>'" SHARED=1 -j32
+	libstatic:
+		make clean;make --trace CC=mips-linux-uclibc-gnu-gcc CFLAGS="-mmxu2 -I$PWD/configs -DMBEDTLS_CONFIG_FILE='<config_2.25.h>'" -j32
+	install:
+		make install DESTDIR=${PWD}/install
+
+许可证：Apache-2.0，见源码包 LICENSE。

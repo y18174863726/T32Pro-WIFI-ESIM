@@ -1,0 +1,47 @@
+--- a/yaffs2-2021-03-17/utils/mkyaffs2image.c
++++ b/yaffs2-2021-03-17/utils/mkyaffs2image.c
+@@ -14,6 +14,9 @@
+  */
+ 
+ /*
++ * SDK modifications, 2026-10-13: preserve 2032+16 inband tags layout;
++ * avoid shifting a 32-bit off_t by 32 bits.
++ *
+  * makeyaffs2image.c
+  *
+  * Makes a YAFFS2 file system image that can be used to load up a file system.
+@@ -40,9 +43,9 @@
+ 
+ #define MAX_OBJECTS 10000
+ 
+-// Adjust these to match your NAND LAYOUT:
+-#define chunkSize 2048
+-#define spareSize 64
++// SDK NAND layout: 2032 data bytes + 16 inband tag bytes per 2 KiB page.
++#define chunkSize (2048 - 16)
++#define spareSize 16
+ #define pagesPerBlock 64
+ 
+ 
+@@ -189,9 +192,9 @@
+ 
+ static void shuffle_oob(char *spareData, struct yaffs_packed_tags2 *pt)
+ {
+-	assert(sizeof(*pt) <= spareSize);
+-	// NAND LAYOUT: For non-trivial OOB orderings, here would be a good place to shuffle.
+-	memcpy(spareData, pt, sizeof(*pt));
++	assert(sizeof(pt->t) == spareSize);
++	/* Inband tags omit the tags ECC bytes; NAND data ECC covers the page. */
++	memcpy(spareData, &pt->t, sizeof(pt->t));
+ }
+ 
+ static int write_chunk(u8 *data, u32 id, u32 chunk_id, u32 n_bytes)
+@@ -319,7 +322,7 @@
+ 	if(t == YAFFS_OBJECT_TYPE_FILE)
+ 	{
+ 		oh->file_size_low = s->st_size;
+-		oh->file_size_high = (s->st_size >> 32);
++		oh->file_size_high = (unsigned)(((unsigned long long)s->st_size) >> 32);
+ 	}
+ 
+ 	if(t == YAFFS_OBJECT_TYPE_HARDLINK)

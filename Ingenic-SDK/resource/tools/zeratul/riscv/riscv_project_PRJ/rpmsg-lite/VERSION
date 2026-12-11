@@ -1,0 +1,20 @@
+上游：https://github.com/NXPmicro/rpmsg-lite
+commit：c397e24f1494ead381afeb5cff8deff32d890437（v5.4.1，2026-05-26 tag）
+本目录只放编进小核固件的那几个文件，没有整个仓库（整仓 6.8M）。
+要跟着上游升版本，直接按这个文件清单重新 cp 一遍，再对 diff 看本目录里
+我们自己的东西（那些不在下面）：
+
+  rpmsg-lite/lib/include/{llist,rpmsg_compiler,rpmsg_default_config,rpmsg_env,
+                          rpmsg_lite,rpmsg_ns,rpmsg_queue,virtio_ring,virtqueue}.h
+  rpmsg-lite/lib/rpmsg_lite/{rpmsg_lite,rpmsg_queue,rpmsg_ns}.c
+  rpmsg-lite/lib/virtio/virtqueue.c
+  rpmsg-lite/lib/common/llist.c
+
+没搬的（都不需要）：
+  porting/environment/rpmsg_env_{bm,freertos,freertos_ext,qnx,threadx,xos,zephyr}.c
+    —— 我们自己写 rpmsg_env_rtthread.c（RT-Thread）
+  porting/platform/<各家>/rpmsg_platform.c
+    —— 我们自己写 rpmsg_platform_zrt.c（CCU 门铃），NXP 那些绑 fsl_device_registers.h
+  lib/include/environment/*/rpmsg_env_specific.h
+    —— 我们自己写 include/rpmsg/rpmsg_env_specific.h
+  template_application/ —— 里面的 rpmsg_config.h 抄了一份改成我们的

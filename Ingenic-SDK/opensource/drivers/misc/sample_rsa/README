@@ -1,0 +1,18 @@
+sample_rsa
+==========
+
+中文说明
+--------
+
+- `PRJ007` 使用独立目录 `PRJ007_rsa`
+- `PRJ008` 和 `PRJ009` 共用同一套驱动，统一使用目录 `PRJ008_009_rsa`
+- `PRJ009` 不再单独新增驱动目录
+- `PRJ008` 与 `PRJ009` 的差异仅体现在引用的 IRQ 头文件不同
+
+English
+-------
+
+- `PRJ007` uses its own driver directory: `PRJ007_rsa`
+- `PRJ008` and `PRJ009` share the same driver implementation in `PRJ008_009_rsa`
+- `PRJ009` does not have a separate driver directory
+- The only PRJ008/PRJ009 difference here is the IRQ header include

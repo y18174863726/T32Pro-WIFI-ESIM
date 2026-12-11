@@ -1,0 +1,62 @@
+# yaffs2_utils
+
+`yaffs2_utils` 提供 `mkyaffsimage` 和 `mkyaffs2image` 两个 YAFFS 镜像工具。
+
+当前 SDK 内核实际使用的是 Linux `4.4.94` 的 `fs/yaffs2`，该目录在内核仓库中的引入提交为 `4f889d0ee1584e46d4160dafae354a44b7f4f79b`（2021-05-24）。内核 YAFFS 文件树对象为 `a22b146e61ce71760cf257c4b45845657b618c10`。与 YAFFS 上游仓库逐文件比对，核心文件对应上游 2021-03-17 提交 `223ff79f689aba309ebc3ef856fb46095148d40e`；该快照没有单独的数字版号，因此这里以日期和提交号标识版本。
+
+目录中的 `yaffs2-2021-03-17.tar.gz` 是上述上游提交的完整源码包，包含工具源码、`direct` 源码、上游 `LICENSE` 和 `README.md`。`yaffs2_utils.patch` 记录本 SDK 镜像工具的适配：每个输出页总长 2048 字节，其中 2032 字节为数据、16 字节为页内 tags，并只写入 packed tags 的 tags 部分；同时修复 32 位 `off_t` 下右移 32 位的交叉编译错误。补丁位于本目录根部，没有单独的 patch 目录。源码不在本目录重复展开，避免源码包和散落副本不一致。
+
+源码包校验值：
+
+```text
+SHA256  e8e678b726c37e4ba8de8ea04710f7eb330880eeb859c3fb2c934ef6dbe4f67f
+```
+
+## 构建
+
+使用内核源码树中的 YAFFS 核心文件构建（镜像工具和 `direct` 文件仍从本目录源码包解包并应用补丁）：
+
+```sh
+make KERNELDIR=/path/to/linux-4.4.94
+make YAFFS_SRC=/path/to/linux-4.4.94/fs/yaffs2 PREFIX=$PWD/_install install
+```
+
+使用本目录源码包和补丁构建：
+
+```sh
+make package-source
+make all-package
+make install-package PREFIX=$PWD/_install/package
+```
+
+交叉编译入口：
+
+```sh
+./compiler.sh uclibc /path/to/linux-4.4.94/fs/yaffs2
+./compiler.sh glibc /path/to/linux-4.4.94/fs/yaffs2
+# 直接使用本目录源码包并应用 yaffs2_utils.patch
+./compiler.sh glibc package
+```
+
+省略源码参数时，脚本默认查找 SDK 的 `../../../opensource/kernel-4.4.94/fs/yaffs2`；也可以设置 `YAFFS_SRC`。`CROSS_COMPILE` 覆盖默认工具链前缀，`CC`、`CPPFLAGS`、`CFLAGS`、`LDFLAGS`、`LDLIBS`、`PREFIX` 可直接传给构建：
+
+```sh
+CROSS_COMPILE=mips-linux-gnu- CFLAGS='-O2 -g' PREFIX=$PWD/_install/glibc \
+  ./compiler.sh glibc /path/to/linux-4.4.94/fs/yaffs2
+```
+
+`Makefile` 的默认预处理宏为 `-DCONFIG_YAFFS_UTIL`，包含目录为补丁后源码生成的构建 overlay；默认 C 选项为 `-O2 -Wall -Werror`，并启用 `-Wshadow`、`-Wpointer-arith`、`-Wwrite-strings`、`-Wstrict-prototypes`、`-Wmissing-declarations`、`-Wmissing-prototypes`、`-Wredundant-decls`、`-Wnested-externs`、`-Winline`。
+
+## 许可证
+
+YAFFS 上游源码包的 `LICENSE` 授权为 GNU GPL version 2，同时保留 Aleph One 的商业授权选项。YAFFS C 实现文件标注 GPL-2.0；YAFFS 头文件（包括源码包 `direct` 下的头文件）按文件注释主要标注 LGPL-2.1。发布源码包、补丁和编译脚本时必须保留版权、许可证和修改说明；若发布 YAFFS 生成的二进制工具，也应同时提供对应源码、补丁和构建脚本。
+
+GPL-2.0 正文位于源码包的 `LICENSE`；LGPL-2.1 正文由本目录 `COPYING.LGPL-2.1` 补充提供。具体文件的授权以源文件头部注释和源码包 `LICENSE` 为准。
+
+## 测试
+
+```sh
+./tests/test.sh
+```
+
+测试会校验源码包 SHA256、解包并应用补丁、构建两个镜像工具，并用临时目录生成一个 YAFFS2 镜像。板端测试可通过 Workbench 的 COM5 串口部署生成的工具后执行。

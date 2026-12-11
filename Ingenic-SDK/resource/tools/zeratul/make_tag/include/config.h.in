@@ -1,0 +1,131 @@
+/* config.h.in.  Generated automatically from configure.in by autoheader.  */
+
+/*
+ * System headers sometimes define this.
+ * We just want to avoid a redefinition error message.
+ *
+ * */
+#ifndef _ALL_SOURCE
+#undef _ALL_SOURCE
+#endif
+/* Define to the version of the distribution.  */
+#undef CONFIG_VERSION
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR0
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR1
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR2
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR3
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR4
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR5
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR6
+
+/* Define to the sensor name of the distribution.  */
+#undef CONFIG_SENSOR7
+/* Define the number of ensor devices in the configuration file.  */
+#undef CONFIG_CAMERA_NUMS
+
+/* Define the number of I2C devices in the configuration file.  */
+#undef CONFIG_I2C_NUM
+
+/* Define the type of SoC in the configuration file.  */
+#undef CONFIG_SOC_TYPE
+
+/* Define the type of console in the configuration file.  */
+#undef CONFIG_UART_CONSOLE
+
+/* Define the type of flash in the configuration file.  */
+#undef CONFIG_FLASH_TYPE
+
+/* Define the type of print level in the configuration file.  */
+#undef CONFIG_QUIET_TYPE
+
+/* Define the type of sensor width in the configuration file.  */
+#undef CONFIG_INIT_WIDTH
+
+/* Define the type of sensor width in the configuration file.  */
+#undef CONFIG_INIT_HEIGHT
+
+#undef CONFIG_IQ_SECTIONS_ENABLE
+
+/* The path to the IQ files supported by sensor0.*/
+#undef CONFIG_S0IQ0_NAME
+
+#undef CONFIG_S0IQ1_NAME
+
+#undef CONFIG_S0IQ2_NAME
+
+#undef CONFIG_S0IQ3_NAME
+
+/* The path to the IQ files supported by sensor1.*/
+#undef CONFIG_S1IQ0_NAME
+
+#undef CONFIG_S1IQ1_NAME
+
+#undef CONFIG_S1IQ2_NAME
+
+#undef CONFIG_S1IQ3_NAME
+
+/* The path to the IQ files supported by sensor2.*/
+#undef CONFIG_S2IQ0_NAME
+
+#undef CONFIG_S2IQ1_NAME
+
+#undef CONFIG_S2IQ2_NAME
+
+#undef CONFIG_S2IQ3_NAME
+
+/* The path to the IQ files supported by sensor3.*/
+#undef CONFIG_S3IQ0_NAME
+
+#undef CONFIG_S3IQ1_NAME
+
+#undef CONFIG_S3IQ2_NAME
+
+#undef CONFIG_S3IQ3_NAME
+
+/* The path to the IQ files supported by sensor4.*/
+#undef CONFIG_S4IQ0_NAME
+
+#undef CONFIG_S4IQ1_NAME
+
+#undef CONFIG_S4IQ2_NAME
+
+#undef CONFIG_S4IQ3_NAME
+
+/* The path to the IQ files supported by sensor5.*/
+#undef CONFIG_S5IQ0_NAME
+
+#undef CONFIG_S5IQ1_NAME
+
+#undef CONFIG_S5IQ2_NAME
+
+#undef CONFIG_S5IQ3_NAME
+/* The path to the IQ files supported by sensor6.*/
+#undef CONFIG_S6IQ0_NAME
+
+#undef CONFIG_S6IQ1_NAME
+
+#undef CONFIG_S6IQ2_NAME
+
+#undef CONFIG_S6IQ3_NAME
+/* The path to the IQ files supported by sensor7.*/
+#undef CONFIG_S7IQ0_NAME
+
+#undef CONFIG_S7IQ1_NAME
+
+#undef CONFIG_S7IQ2_NAME
+
+#undef CONFIG_S7IQ3_NAME

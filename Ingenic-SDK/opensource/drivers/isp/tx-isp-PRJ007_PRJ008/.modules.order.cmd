@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/modules.order := {   echo /home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/tx-isp-PRJ008.ko; :; } | awk '!x[$$0]++' - > /home_a/ingenic/isvp_t32p/opensource/drivers/isp/tx-isp-PRJ007_PRJ008/modules.order

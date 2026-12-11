@@ -1,0 +1,30 @@
+#
+# Copyright (C) 2024, Ingenic Semiconductor Co.,Ltd.
+# Author: Keven <keven.ywhan@ingenic.com>
+#
+#!/bin/bash
+
+if [ $# -ne 2 ] ; then
+	echo "Usage: $0 input_file msc/sfc"
+	exit 1
+fi
+
+INPUT_FILE=$1
+TYPE=$2
+
+FILE_NAME=${INPUT_FILE##*/}
+
+rm -rf out
+mkdir -p out
+
+if [ ! -f ./encrypt_tool ];then
+	make -j4
+fi
+
+cp $INPUT_FILE $FILE_NAME
+
+./encrypt_tool -mode ecb -bits 256 -scram 0 -cfg $TYPE 	\
+	-key input/aes_key256.hex -iv input/aes_iv.hex 		\
+	-in $FILE_NAME -out out/$FILE_NAME.encrypt
+
+rm $FILE_NAME

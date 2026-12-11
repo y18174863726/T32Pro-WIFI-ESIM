@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc3338/sensor_sc3338_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc3338/sensor_sc3338_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc3338/PRJ009/sc3338.o 

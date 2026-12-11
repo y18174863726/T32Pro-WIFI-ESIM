@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc435hai/sensor_sc435hai_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc435hai/sensor_sc435hai_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc435hai/PRJ009/sc435hai.o 

@@ -1,0 +1,7 @@
+# wpa_supplicant tests
+
+测试入口：`./test.sh`。
+
+
+
+许可证：BSD-3-Clause；测试目录不改变组件许可证，具体版权和许可证正文以源码包随附文件为准。

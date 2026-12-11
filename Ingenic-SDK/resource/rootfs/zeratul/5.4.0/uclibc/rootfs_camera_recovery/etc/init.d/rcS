@@ -1,0 +1,54 @@
+#!/bin/sh
+
+# Set mdev
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+/sbin/mdev -s && echo "mdev is ok......"
+
+# create console and null node for nfsroot
+#mknod -m 600 /dev/console c 5 1
+#mknod -m 666 /dev/null c 1 3
+
+# Set Global Environment
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export PATH=/system/bin:$PATH
+export LD_LIBRARY_PATH=/system/lib
+
+mount -t jffs2 /dev/mtdblock6 /config
+
+
+# networking
+ifconfig lo up
+
+# Start telnet daemon
+telnetd &
+
+# Set the system time from the hardware clock
+#hwclock -s
+
+for i in 1 2 3; do
+        if [ ! -d /tmp/mnt/sdcard ]; then
+                echo "/tmp/mnt/sdcard is not exit, so sleep 1s $i"
+                sleep 1
+        else
+                echo "/tmp/mnt/sdcard is found"
+                break
+        fi
+done
+
+# Run init script
+if [ -f /usr/bin/app_init.sh ]; then
+    /usr/bin/app_init.sh &
+fi
+
+echo "Enter recover os" > /dev/console
+
+#echo "start update...."
+#if [ -f /usr/bin/tf_update.sh ]; then
+#    /usr/bin/tf_update.sh
+#    if [ $? -ne 0 ]; then
+#        echo "update success"
+#    else
+#	echo "update fail"
+#    fi
+#fi
+#echo "update done!"

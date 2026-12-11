@@ -1,0 +1,5 @@
+# mtd_utils
+
+目录包含多个 mtd-utils、zlib、lzo 版本归档，构建入口为 `compiler.sh`。
+
+许可证：混合许可证；mtd-utils 主体主要为 GPL-2.0，所含 zlib、lzo、e2fsprogs 等组件另有许可证。

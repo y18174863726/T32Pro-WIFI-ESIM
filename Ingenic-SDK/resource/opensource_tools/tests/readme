@@ -1,0 +1,5 @@
+# opensource_tools tests
+
+本目录用于汇总当前开源工具树的 Workbench 测试入口。目标设备为 `T32Pro vela板 单摄`，串口为 `COM5`。
+
+各软件目录下的 `tests/test.sh` 分别执行本目录对应的测试准备检查；板端输出通过 Workbench MCP 的 `autodev_termlink_command` 或 `autodev_termlink_watch` 采集。

@@ -1,0 +1,11 @@
+#!/bin/sh
+ifconfig wlan0 down
+rmmod aic8800_bsp
+rmmod aic8800_fdrv
+gpiotool B 9 input
+gpiotool C 2 2ma up input
+gpiotool C 3 2ma up input
+gpiotool C 4 2ma up input
+gpiotool C 5 2ma up input
+gpiotool C 6 2ma up input
+gpiotool C 7 2ma up input

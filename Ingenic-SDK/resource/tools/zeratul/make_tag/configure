@@ -1,0 +1,629 @@
+#!/bin/bash
+# Copyright (c) 2024 Ingenic Semiconductor Co.,Ltd
+# Author:  <kwang@ingenic.com>
+
+# Defaults:
+ac_help=
+
+# Initialize some variables set by options.
+# The variables have the same names as the options, with
+# dashes changed to underlines.
+VERSION=1.0.0
+CONFIG_SENSOR0=NONE
+CONFIG_SENSOR1=NONE
+CONFIG_SENSOR2=NONE
+CONFIG_SENSOR3=NONE
+CONFIG_SENSOR4=NONE
+CONFIG_SENSOR5=NONE
+CONFIG_SENSOR6=NONE
+CONFIG_SENSOR7=NONE
+
+CONFIG_S0IQ0_NAME=NONE
+CONFIG_S0IQ1_NAME=NONE
+CONFIG_S0IQ2_NAME=NONE
+CONFIG_S0IQ3_NAME=NONE
+
+CONFIG_S1IQ0_NAME=NONE
+CONFIG_S1IQ1_NAME=NONE
+CONFIG_S1IQ2_NAME=NONE
+CONFIG_S1IQ3_NAME=NONE
+
+CONFIG_S2IQ0_NAME=NONE
+CONFIG_S2IQ1_NAME=NONE
+CONFIG_S2IQ2_NAME=NONE
+CONFIG_S2IQ3_NAME=NONE
+
+CONFIG_S3IQ0_NAME=NONE
+CONFIG_S3IQ1_NAME=NONE
+CONFIG_S3IQ2_NAME=NONE
+CONFIG_S3IQ3_NAME=NONE
+
+CONFIG_S4IQ0_NAME=NONE
+CONFIG_S4IQ1_NAME=NONE
+CONFIG_S4IQ2_NAME=NONE
+CONFIG_S4IQ3_NAME=NONE
+
+CONFIG_S5IQ0_NAME=NONE
+CONFIG_S5IQ1_NAME=NONE
+CONFIG_S5IQ2_NAME=NONE
+CONFIG_S5IQ3_NAME=NONE
+
+CONFIG_S6IQ0_NAME=NONE
+CONFIG_S6IQ1_NAME=NONE
+CONFIG_S6IQ2_NAME=NONE
+CONFIG_S6IQ3_NAME=NONE
+
+CONFIG_S7IQ0_NAME=NONE
+CONFIG_S7IQ1_NAME=NONE
+CONFIG_S7IQ2_NAME=NONE
+CONFIG_S7IQ3_NAME=NONE
+
+
+
+CONFIG_CAMERA_NUMS=NONE
+CONFIG_I2C_NUM=NONE
+CONFIG_SOC_TYPE=NONE
+CONFIG_UART_CONSOLE=NONE
+CONFIG_FLASH_TYPE=NONE
+CONFIG_QUIET_TYPE=NONE
+#default user sections
+CONFIG_IQ_SECTIONS_ENABLE=1
+
+# Initialize some other variables.
+subdirs=
+MFLAGS= MAKEFLAGS=
+# Maximum number of lines to put in a shell here document.
+ac_max_here_lines=12
+ac_prev=
+
+
+for ac_option
+do
+
+  # If the previous option needs an argument, assign it.
+  if test -n "$ac_prev"; then
+	  eval "$ac_prev=\$ac_option"
+	  ac_prev=
+	  continue
+  fi
+
+  case "$ac_option" in
+	  -*=*) ac_optarg=`echo "$ac_option" | sed 's/[-_a-zA-Z0-9]*=//'` ;;
+	  *) ac_optarg= ;;
+  esac
+
+  # Accept the important Cygnus configure options, so we can diagnose typos.
+
+  case "$ac_option" in
+	  -sensor_num=* | --sensor_num=*)
+		  CONFIG_CAMERA_NUMS=$ac_optarg
+		  ;;
+	  -i2c_num=* | --i2c_num=* | -i2c-num=* | --i2c-num=*)
+		  CONFIG_I2C_NUM=$ac_optarg
+		  ;;
+	  -soc=* | --soc=*)
+		  CONFIG_SOC_TYPE=$ac_optarg
+		  ;;
+	  -console=* | --console=* | -c=* | --c=*)
+		  CONFIG_UART_CONSOLE=$ac_optarg
+		  ;;
+	  -flash=* | --flash=* | -f=* | --f=*)
+		  CONFIG_FLASH_TYPE=$ac_optarg
+		  ;;
+	  -quiet=* | --quiet=* | -q=*  | --q=* )
+		  if [ "$ac_optarg" = "release" ]; then
+			  CONFIG_QUIET_TYPE="quiet"
+		  elif [ "$ac_optarg" = "debug" ]; then
+			  CONFIG_QUIET_TYPE="debug"
+		  else
+			  { echo "configure: error: $ac_option: invalid option; use --help to show usage" 1>&2; exit 1; }
+		  fi
+		  ;;
+	  -iq_sections | --iq_sections )
+		  CONFIG_IQ_SECTIONS_ENABLE=1
+		  ;;
+	  -sensor* | --sensor*)
+		  ac_feature=`echo $ac_option|sed -e 's/-*sensor-//' -e 's/=.*//'`
+		  # Reject names that are not valid shell variable names.
+		  if test -n "`echo $ac_feature| sed 's/[-_a-zA-Z0-9]//g'`"; then
+			  { echo "configure: error: $ac_feature: invalid feature name" 1>&2; exit 1; }
+		  fi
+		  ac_feature=`echo $ac_feature| sed 's/-//g'`
+		  case "$ac_option" in
+			  *=*) ;;
+			  *) { echo "configure: error: $ac_feature: invalid feature name, ./configure --sensor=gc2063" 1>&2; exit 1; };;
+		  esac
+		  SENSOR_INDEX=$(echo "${ac_feature}" |  awk '{print toupper($0)}')
+		  eval "CONFIG_${SENSOR_INDEX}='$ac_optarg'"
+		  eval "config_value=\$CONFIG_${SENSOR_INDEX}"
+
+		  if [ -z "$config_value" ]; then
+			  echo "CONFIG_${SENSOR_INDEX} config is null"
+			  eval "CONFIG_${SENSOR_INDEX}="NONE""
+		  fi
+		  ;;
+	  -s0iq* | --s0iq*)
+		  ac_feature=`echo $ac_option|sed -e 's/-*s0iq-//' -e 's/=.*//'`
+		  # Reject names that are not valid shell variable names.
+		  if test -n "`echo $ac_feature| sed 's/[-_a-zA-Z0-9]//g'`"; then
+			  { echo "configure: error: $ac_feature: invalid feature name" 1>&2; exit 1; }
+		  fi
+		  ac_feature=`echo $ac_feature| sed -e 's/-//g' -e 's/s0iq//'`
+		  case "$ac_option" in
+			  *=*) ;;
+			  *) { echo "configure: error: $ac_feature: invalid feature name, ./configure --s0iq=gc2063-PRJ007.bin" 1>&2; exit 1; };;
+		  esac
+		  eval "CONFIG_S0IQ${ac_feature}_NAME='$(echo "$ac_optarg" | awk -F',' '{print $1}')'"
+		  eval "config_value=\$CONFIG_S0IQ${ac_feature}_NAME"
+		  if [ -z "$config_value" ]; then
+			  echo "CONFIG_S0IQ${ac_feature}_NAME config is null"
+			  eval "CONFIG_S0IQ${ac_feature}_NAME="NONE""
+		  fi
+		  ;;
+	  -s1iq* | --s1iq*)
+		  ac_feature=`echo $ac_option|sed -e 's/-*s1iq-//' -e 's/=.*//'`
+		  # Reject names that are not valid shell variable names.
+		  if test -n "`echo $ac_feature| sed 's/[-_a-zA-Z0-9]//g'`"; then
+			  { echo "configure: error: $ac_feature: invalid feature name" 1>&2; exit 1; }
+		  fi
+		  ac_feature=`echo $ac_feature| sed -e 's/-//g' -e 's/s1iq//'`
+		  case "$ac_option" in
+			  *=*) ;;
+			  *) { echo "configure: error: $ac_feature: invalid feature name, ./configure --s1iq=gc2063-PRJ007.bin" 1>&2; exit 1; };;
+		  esac
+
+		  eval "CONFIG_S1IQ${ac_feature}_NAME='$(echo "$ac_optarg" | awk -F',' '{print $1}')'"
+		  eval "config_value=\$CONFIG_S1IQ${ac_feature}_NAME"
+		  if [ -z "$config_value" ]; then
+			  echo "CONFIG_S1IQ${ac_feature}_NAME config is null"
+			  eval "CONFIG_S1IQ${ac_feature}_NAME="NONE""
+		  fi
+		  ;;
+	  -s2iq* | --s2iq*)
+		  ac_feature=`echo $ac_option|sed -e 's/-*s2iq-//' -e 's/=.*//'`
+		  # Reject names that are not valid shell variable names.
+		  if test -n "`echo $ac_feature| sed 's/[-_a-zA-Z0-9]//g'`"; then
+			  { echo "configure: error: $ac_feature: invalid feature name" 1>&2; exit 1; }
+		  fi
+		  ac_feature=`echo $ac_feature| sed -e 's/-//g' -e 's/s0iq//'`
+		  case "$ac_option" in
+			  *=*) ;;
+			  *) { echo "configure: error: $ac_feature: invalid feature name, ./configure --s2iq=gc2063-PRJ007.bin" 1>&2; exit 1; };;
+		  esac
+		  eval "CONFIG_S2IQ${ac_feature}_NAME='$ac_optarg'"
+		  eval "config_value=\$CONFIG_S2IQ${ac_feature}_NAME"
+		  if [ -z "$config_value" ]; then
+			  echo "CONFIG_S2IQ${ac_feature}_NAME config is null"
+			  eval "CONFIG_S2IQ${ac_feature}_NAME="NONE""
+		  fi
+		  ;;
+	  -s3iq* | --s3iq*)
+		  ac_feature=`echo $ac_option|sed -e 's/-*s3iq-//' -e 's/=.*//'`
+		  # Reject names that are not valid shell variable names.
+		  if test -n "`echo $ac_feature| sed 's/[-_a-zA-Z0-9]//g'`"; then
+			  { echo "configure: error: $ac_feature: invalid feature name" 1>&2; exit 1; }
+		  fi
+		  ac_feature=`echo $ac_feature| sed -e 's/-//g' -e 's/s0iq//'`
+		  case "$ac_option" in
+			  *=*) ;;
+			  *) { echo "configure: error: $ac_feature: invalid feature name, ./configure --s3iq=gc2063-PRJ007.bin" 1>&2; exit 1; };;
+		  esac
+		  eval "CONFIG_S3IQ${ac_feature}_NAME='$ac_optarg'"
+		  eval "config_value=\$CONFIG_S3IQ${ac_feature}_NAME"
+		  if [ -z "$config_value" ]; then
+			  echo "CONFIG_S3IQ${ac_feature}_NAME config is null"
+			  eval "CONFIG_S3IQ${ac_feature}_NAME="NONE""
+		  fi
+		  ;;
+
+	  -help | --help | --hel | --he)
+		  # Omit some internal or obsolete options to make the list less imposing.
+		  # This message is too long to be a string in the A/UX 3.1 sh.
+		  cat << EOF
+Usage: configure [options]
+Options: [defaults in brackets after descriptions]
+Configuration:
+  --help                print this message
+  --version             print the version of autoconf that created configure
+  --quiet		do not print system messages
+  --sensor[0-7]		Configure sensor name
+  --console		Configure console debug,default ttyS1
+  --soc			Choose SOC type, default PRJ007.
+  --iq_sections		This IQ file is merged by other IQs
+  --s[0-7]iq[0-3]	Choose Sensor IQ files.If it is a IQ file, it can be left unconfigured
+For example
+#If there is only one camera in the device, for example, paired with GC2063.
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 --sensor_num=1 --i2c_num=1
+
+#If there are 4 cameras in the device, and they are all gc2063, then the sequence should be gc2063, gc2063s1, gc2063s2, gc2063s3.
+#gc2063 is the first camera, gc2063s1 is the second camera, gc2063s2 is the third camera, and gc2063s3 is the fourth camera.
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 -sensor1=gc2063s1 -sensor2=gc2063s2  -sensor3=gc2063s3 --sensor_num=4 --i2c_num=2
+EOF
+if test -n "$ac_help"; then
+	echo "--enable and --with options recognized:$ac_help"
+fi
+exit 0 ;;
+
+-host | --host | --hos | --ho)
+	ac_prev=host ;;
+-host=* | --host=* | --hos=* | --ho=*)
+	host="$ac_optarg" ;;
+
+-version | --version | --versio | --versi | --vers)
+	echo "configure generated by autoconf version 1.00"
+	exit 0 ;;
+
+-*) { echo "configure: error: $ac_option: invalid option; use --help to show usage" 1>&2; exit 1; }
+	;;
+
+*)
+	if test -n "`echo $ac_option| sed 's/[-a-z0-9.]//g'`"; then
+		echo "configure: warning: $ac_option: invalid host type" 1>&2
+	fi
+	if test "x$nonopt" != xNONE; then
+		{ echo "configure: error: can only configure for one host and one target at a time" 1>&2; exit 1; }
+	fi
+	nonopt="$ac_option"
+	;;
+
+esac
+done
+
+if test -n "$ac_prev"; then
+	{ echo "configure: error: missing argument to --`echo $ac_prev | sed 's/_/-/g'`" 1>&2; exit 1; }
+fi
+# confdefs.h avoids OS command line length limits that DEFS can exceed.
+#rm -rf conftest* confdefs.h
+# AIX cpp loses on an empty file, so make sure it contains at least a newline.
+echo > confdefs.h
+
+cat >> confdefs.h <<EOF
+#define CONFIG_VERSION "$VERSION"
+EOF
+
+for i in $(seq 0 7); do
+	TYPE="CONFIG_SENSOR"
+	SENSOR_NAME=${TYPE}${i}
+	VAL=$(eval echo \$$SENSOR_NAME)
+	if [ "$VAL" != "NONE" ]; then
+cat >> confdefs.h <<EOF
+#define $SENSOR_NAME $VAL
+EOF
+	fi
+
+	for q in $(seq 0 3); do
+		IQ_NAME=CONFIG_S${i}IQ${q}_NAME
+		IQ_VAL=$(eval echo \$$IQ_NAME)
+		if [ "$IQ_VAL" != "NONE" ]; then
+cat >> confdefs.h <<EOF
+#define $IQ_NAME $IQ_VAL
+EOF
+		else
+			if [ $q -eq 0 ] && [ "$VAL" != "NONE" ]; then
+cat >> confdefs.h <<EOF
+#define $IQ_NAME $VAL-${CONFIG_SOC_TYPE:0:6}.bin
+EOF
+			fi
+
+		fi
+	#q
+	done
+#i
+done
+
+
+if test "${CONFIG_CAMERA_NUMS}" != "NONE"; then
+	cat >> confdefs.h <<EOF
+#define CONFIG_CAMERA_NUMS $CONFIG_CAMERA_NUMS
+EOF
+fi
+
+if test "${CONFIG_I2C_NUM}" != "NONE"; then
+	cat >> confdefs.h <<EOF
+#define CONFIG_I2C_NUM $CONFIG_I2C_NUM
+EOF
+fi
+
+if [ "${CONFIG_SOC_TYPE}" != "NONE" ]; then
+	soc_type=$(echo "${CONFIG_SOC_TYPE}" |  awk '{print toupper($0)}')
+	cat >> confdefs.h <<EOF
+#define CONFIG_SOC_TYPE $soc_type
+EOF
+else
+	cat >> confdefs.h <<EOF
+#define CONFIG_SOC_TYPE PRJ007ZN
+EOF
+
+
+fi
+
+if [ "${CONFIG_UART_CONSOLE}" != "NONE" ]; then
+	cat >> confdefs.h <<EOF
+#define CONFIG_UART_CONSOLE $CONFIG_UART_CONSOLE
+EOF
+else
+	cat >> confdefs.h <<EOF
+#define CONFIG_UART_CONSOLE ttyS1
+EOF
+
+fi
+
+if [ "${CONFIG_FLASH_TYPE}" != "NONE" ]; then
+	cat >> confdefs.h <<EOF
+#define CONFIG_FLASH_TYPE $CONFIG_FLASH_TYPE
+EOF
+else
+	cat >> confdefs.h <<EOF
+#define CONFIG_FLASH_TYPE NOR
+EOF
+
+fi
+
+if test "${CONFIG_QUIET_TYPE}" != "NONE"; then
+cat >> confdefs.h <<EOF
+#define CONFIG_QUIET_TYPE $CONFIG_QUIET_TYPE
+EOF
+else
+cat >> confdefs.h <<EOF
+#define CONFIG_QUIET_TYPE quiet
+EOF
+fi
+
+
+cat >> confdefs.h <<EOF
+#define CONFIG_IQ_SECTIONS_ENABLE $CONFIG_IQ_SECTIONS_ENABLE
+EOF
+
+# Find the source files, if location was not specified.
+if test -z "$srcdir"; then
+	ac_srcdir_defaulted=yes
+	# Try the directory containing this script, then its parent.
+	ac_prog=$0
+	ac_confdir=`echo $ac_prog|sed 's%/[^/][^/]*$%%'`
+	test "x$ac_confdir" = "x$ac_prog" && ac_confdir=.
+	srcdir=$ac_confdir
+	if test ! -r $srcdir/$ac_unique_file; then
+		srcdir=..
+	fi
+else
+	ac_srcdir_defaulted=no
+fi
+
+DEFS=-DHAVE_CONFIG_H
+###########################################################################################
+# Without the "./", some shells look in PATH for config.status.
+: ${CONFIG_STATUS=./config.status}
+
+echo creating $CONFIG_STATUS
+rm -f $CONFIG_STATUS
+cat > $CONFIG_STATUS <<EOF
+#! /bin/sh
+# Generated automatically by configure.
+# Run this file to recreate the current configuration.
+# This directory was configured as follows,
+# on host `(hostname || uname -n) 2>/dev/null | sed 1q`:
+#
+# $0 $ac_configure_args
+#
+# Compiler output produced by configure, useful for debugging
+# configure, is in ./config.log if it exists.
+
+ac_cs_usage="Usage: $CONFIG_STATUS [--recheck] [--version] [--help]"
+for ac_option
+do
+  case "\$ac_option" in
+	  -recheck | --recheck | --rechec | --reche | --rech | --rec | --re | --r)
+    echo "running \${CONFIG_SHELL-/bin/sh} $0 $ac_configure_args --no-create --no-recursion"
+    exec \${CONFIG_SHELL-/bin/sh} $0 $ac_configure_args --no-create --no-recursion ;;
+-version | --version | --versio | --versi | --vers | --ver | --ve | --v)
+    echo "$CONFIG_STATUS generated by autoconf version 2.12"
+    exit 0 ;;
+-help | --help | --hel | --he | --h)
+    echo "\$ac_cs_usage"; exit 0 ;;
+*) echo "\$ac_cs_usage"; exit 1 ;;
+esac
+done
+
+ac_given_srcdir=$srcdir
+ac_given_INSTALL="$INSTALL"
+
+EOF
+
+
+
+cat >> $CONFIG_STATUS <<\EOF
+for ac_file in .. $CONFIG_FILES; do if test "x$ac_file" != x..; then
+  # Support "outfile[:infile[:infile...]]", defaulting infile="outfile.in".
+  case "$ac_file" in
+	  *:*) ac_file_in=`echo "$ac_file"|sed 's%[^:]*:%%'`
+       ac_file=`echo "$ac_file"|sed 's%:.*%%'` ;;
+*) ac_file_in="./include/${ac_file}.in" ;;
+esac
+
+  # Adjust a relative srcdir, top_srcdir, and INSTALL for subdirectories.
+
+  # Remove last slash and all that follows it.  Not all systems have dirname.
+  ac_dir=`echo $ac_file|sed 's%/[^/][^/]*$%%'`
+  if test "$ac_dir" != "$ac_file" && test "$ac_dir" != .; then
+    # The file is in a subdirectory.
+    test ! -d "$ac_dir" && mkdir "$ac_dir"
+    ac_dir_suffix="/`echo $ac_dir|sed 's%^\./%%'`"
+    # A "../" for each directory in $ac_dir_suffix.
+    ac_dots=`echo $ac_dir_suffix|sed 's%/[^/]*%../%g'`
+else
+    ac_dir_suffix= ac_dots=
+  fi
+
+  case "$ac_given_srcdir" in
+	  .)  srcdir=.
+      if test -z "$ac_dots"; then top_srcdir=.
+      else top_srcdir=`echo $ac_dots|sed 's%/$%%'`; fi ;;
+      /*) srcdir="$ac_given_srcdir$ac_dir_suffix"; top_srcdir="$ac_given_srcdir" ;;
+      *) # Relative path.
+    srcdir="$ac_dots$ac_given_srcdir$ac_dir_suffix"
+    top_srcdir="$ac_dots$ac_given_srcdir" ;;
+esac
+
+  case "$ac_given_INSTALL" in
+	  [/$]*) INSTALL="$ac_given_INSTALL" ;;
+	  *) INSTALL="$ac_dots$ac_given_INSTALL" ;;
+  esac
+
+  echo creating "$ac_file"
+  rm -f "$ac_file"
+  configure_input="Generated automatically from `echo $ac_file_in|sed 's%.*/%%'` by configure."
+  case "$ac_file" in
+	  *Makefile*) ac_comsub="1i\\
+# $configure_input" ;;
+*) ac_comsub= ;;
+esac
+
+  ac_file_inputs=`echo $ac_file_in|sed -e "s%^%$ac_given_srcdir/%" -e "s%:% $ac_given_srcdir/%g"`
+  sed -e "$ac_comsub
+s%@configure_input@%$configure_input%g
+s%@srcdir@%$srcdir%g
+s%@top_srcdir@%$top_srcdir%g
+s%@INSTALL@%$INSTALL%g
+" $ac_file_inputs | (eval "$ac_sed_cmds") > $ac_file
+fi; done
+rm -f conftest.s*
+
+# These sed commands are passed to sed as "A NAME B NAME C VALUE D", where
+# NAME is the cpp macro being defined and VALUE is the value it is being given.
+#
+# ac_d sets the value in "#define NAME VALUE" lines.
+ac_dA='s%^\([ 	]*\)#\([ 	]*define[ 	][ 	]*\)'
+ac_dB='\([ 	][ 	]*\)[^ 	]*%\1#\2'
+ac_dC='\3'
+ac_dD='%g'
+# ac_u turns "#undef NAME" with trailing blanks into "#define NAME VALUE".
+ac_uA='s%^\([ 	]*\)#\([ 	]*\)undef\([ 	][ 	]*\)'
+ac_uB='\([ 	]\)%\1#\2define\3'
+ac_uC=' '
+ac_uD='\4%g'
+# ac_e turns "#undef NAME" without trailing blanks into "#define NAME VALUE".
+ac_eA='s%^\([ 	]*\)#\([ 	]*\)undef\([ 	][ 	]*\)'
+ac_eB='$%\1#\2define\3'
+ac_eC=' '
+ac_eD='%g'
+
+if test "${CONFIG_HEADERS+set}" != set; then
+EOF
+
+cat >> $CONFIG_STATUS <<EOF
+  CONFIG_HEADERS="config.h"
+EOF
+cat >> $CONFIG_STATUS <<\EOF
+fi
+for ac_file in .. $CONFIG_HEADERS; do if test "x$ac_file" != x..; then
+  # Support "outfile[:infile[:infile...]]", defaulting infile="outfile.in".
+  case "$ac_file" in
+	  *:*) ac_file_in=`echo "$ac_file"|sed 's%[^:]*:%%'`
+       ac_file=`echo "$ac_file"|sed 's%:.*%%'` ;;
+*) ac_file_in="./include/${ac_file}.in" ;;
+esac
+
+  echo creating $ac_file
+
+  rm -f conftest.frag conftest.in conftest.out
+  ac_file_inputs=`echo $ac_file_in|sed -e "s%^%$ac_given_srcdir/%" -e "s%:% $ac_given_srcdir/%g"`
+  cat $ac_file_inputs > conftest.in
+
+EOF
+
+rm -f conftest.vals
+cat > conftest.hdr <<\EOF
+s/[\\&%]/\\&/g
+s%[\\$`]%\\&%g
+s%#define \([A-Za-z_][A-Za-z0-9_]*\) *\(.*\)%${ac_dA}\1${ac_dB}\1${ac_dC}\2${ac_dD}%gp
+s%ac_d%ac_u%gp
+s%ac_u%ac_e%gp
+EOF
+sed -n -f conftest.hdr confdefs.h > conftest.vals
+rm -f conftest.hdr
+
+cat >> conftest.vals <<\EOF
+s%^[ 	]*#[ 	]*undef[ 	][ 	]*[a-zA-Z_][a-zA-Z_0-9]*%/* & */%
+EOF
+
+rm -f conftest.tail
+while :
+do
+  ac_lines=`grep -c . conftest.vals`
+  # grep -c gives empty output for an empty file on some AIX systems.
+  if test -z "$ac_lines" || test "$ac_lines" -eq 0; then break; fi
+  # Write a limited-size here document to conftest.frag.
+  echo '  cat > conftest.frag <<CEOF' >> $CONFIG_STATUS
+  sed ${ac_max_here_lines}q conftest.vals >> $CONFIG_STATUS
+  echo 'CEOF
+  sed -f conftest.frag conftest.in > conftest.out
+  rm -f conftest.in
+  mv conftest.out conftest.in
+' >> $CONFIG_STATUS
+  sed 1,${ac_max_here_lines}d conftest.vals > conftest.tail
+  rm -f conftest.vals
+  mv conftest.tail conftest.vals
+done
+rm -f conftest.vals
+
+cat >> $CONFIG_STATUS <<\EOF
+  rm -f conftest.frag conftest.h
+  echo "/* $ac_file.  Generated automatically by configure.  */" > conftest.h
+  cat conftest.in >> conftest.h
+  rm -f conftest.in
+  if cmp -s $ac_file conftest.h 2>/dev/null; then
+    echo "$ac_file is unchanged"
+    rm -f conftest.h
+else
+    # Remove last slash and all that follows it.  Not all systems have dirname.
+      ac_dir=`echo $ac_file|sed 's%/[^/][^/]*$%%'`
+      if test "$ac_dir" != "$ac_file" && test "$ac_dir" != .; then
+      # The file is in a subdirectory.
+      test ! -d "$ac_dir" && mkdir "$ac_dir"
+      fi
+    rm -f $ac_file
+    mv conftest.h $ac_file
+  fi
+fi; done
+
+EOF
+cat >> $CONFIG_STATUS <<EOF
+case "$CONFIG_SOC_TYPE" in
+    PRJ007*)
+    ./tag_generator/build_tag_PRJ007.sh
+    if [ \$? -ne 0 ]; then
+        echo  "\033[31m"[ERROR]tag_generator_PRJ007_host failed"\033[0m"
+        exit 1
+    else
+        exit 0
+    fi
+    ;;
+    PRJ008*)
+    ./tag_generator/build_tag_PRJ008.sh
+    if [ \$? -ne 0 ]; then
+        echo  "\033[31m"[ERROR]tag_generator_PRJ008_host failed"\033[0m"
+        exit 1
+    else
+        exit 0
+    fi
+    ;;
+    PRJ009*)
+    ./tag_generator/build_tag_PRJ009.sh
+    if [ \$? -ne 0 ]; then
+        echo  "\033[31m"[ERROR]tag_generator_PRJ009_host failed"\033[0m"
+        exit 1
+    else
+        exit 0
+    fi
+    ;;
+
+    *) echo  "\033[31m"[ERROR] $CONFIG_SOC_TYPE invalid soc type"\033[0m";;
+esac
+EOF
+
+cat >> $CONFIG_STATUS <<EOF
+
+EOF
+chmod +x $CONFIG_STATUS
+rm -fr confdefs* $ac_clean_files
+test "$no_create" = yes || ${CONFIG_SHELL-/bin/sh} $CONFIG_STATUS ;ret=$? ;rm $CONFIG_STATUS;exit $ret

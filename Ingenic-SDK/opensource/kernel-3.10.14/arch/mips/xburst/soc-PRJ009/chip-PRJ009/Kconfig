@@ -1,0 +1,40 @@
+
+choice
+	prompt "Platform type"
+	depends on CHIP_PRJ009
+	default PLATFORM_PRJ009_ISVP
+
+config PLATFORM_PRJ009_ISVP
+	bool "isvp"
+
+config PLATFORM_PRJ009_ZERATUL
+	bool "zeratul"
+
+config PLATFORM_PRJ009_ATLAS
+	bool "atlas"
+
+endchoice
+
+config PRODUCT_NAME
+	string
+	default "isvp" if PLATFORM_PRJ009_ISVP
+
+config PRODUCT_NAME
+	string
+	default "zeratul" if PLATFORM_PRJ009_ZERATUL
+
+config PRODUCT_NAME
+	string
+	default "atlas" if PLATFORM_PRJ009_ATLAS
+
+if PLATFORM_PRJ009_ISVP
+source "arch/mips/xburst/soc-PRJ009/chip-PRJ009/isvp/Kconfig"
+endif
+
+if PLATFORM_PRJ009_ZERATUL
+source "arch/mips/xburst/soc-PRJ009/chip-PRJ009/zeratul/Kconfig"
+endif
+
+if PLATFORM_PRJ009_ATLAS
+source "arch/mips/xburst/soc-PRJ009/chip-PRJ009/atlas/Kconfig"
+endif

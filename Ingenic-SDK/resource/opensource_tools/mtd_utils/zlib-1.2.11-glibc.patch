@@ -1,0 +1,36 @@
+diff --git a/Makefile b/Makefile
+index 328f6c6..fc630b5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -16,7 +16,7 @@
+ # To install in $HOME instead of /usr/local, use:
+ #    make install prefix=$HOME
+ 
+-CC=gcc
++CC=mips-linux-gnu-gcc
+ 
+ CFLAGS=-O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+ #CFLAGS=-O -DMAX_WBITS=14 -DMAX_MEM_LEVEL=7
+@@ -27,8 +27,8 @@ CFLAGS=-O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+ SFLAGS=-O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+ LDFLAGS=
+ TEST_LDFLAGS=-L. libz.a
+-LDSHARED=gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+-CPP=gcc -E
++LDSHARED=mips-linux-gnu-gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
++CPP=mips-linux-gnu-gcc -E
+ 
+ STATICLIB=libz.a
+ SHAREDLIB=libz.so
+@@ -36,9 +36,9 @@ SHAREDLIBV=libz.so.1.2.11
+ SHAREDLIBM=libz.so.1
+ LIBS=$(STATICLIB) $(SHAREDLIBV)
+ 
+-AR=ar
++AR=mips-linux-gnu-ar
+ ARFLAGS=rc
+-RANLIB=ranlib
++RANLIB=mips-linux-gnu-ranlib
+ LDCONFIG=ldconfig
+ LDSHAREDLIBC=-lc
+ TAR=tar

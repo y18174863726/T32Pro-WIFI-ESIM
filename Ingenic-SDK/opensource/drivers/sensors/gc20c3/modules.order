@@ -1,0 +1,4 @@
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3s1_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3s2_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/gc20c3/sensor_gc20c3s3_PRJ009.ko

@@ -1,0 +1,25 @@
+diff --git a/Makefile b/Makefile
+index 842f9db..95df3a6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -368,9 +368,9 @@ CCAS = mips-linux-gnu-gcc
+ CCASDEPMODE = depmode=gcc3
+ CCASFLAGS = -g -O2
+ CCDEPMODE = depmode=gcc3
+-CFLAGS = -g -O2
++CFLAGS = -g -O2 -muclibc
+ CPP = mips-linux-gnu-gcc -E
+-CPPFLAGS = 
++CPPFLAGS = -muclibc
+ CYGPATH_W = echo
+ DEFS = -DLZO_HAVE_CONFIG_H=1
+ DEPDIR = .deps
+@@ -390,7 +390,7 @@ INSTALL_PROGRAM = ${INSTALL}
+ INSTALL_SCRIPT = ${INSTALL}
+ INSTALL_STRIP_PROGRAM = $(install_sh) -c -s
+ LD = /home/ylli/work/toolchain/mips-gcc540-glibc222-r3.3.7.mxu2.mem03/mips-linux-gnu/bin/ld
+-LDFLAGS = 
++LDFLAGS = -muclibc
+ LIBOBJS = 
+ LIBS = 
+ LIBTOOL = $(SHELL) $(top_builddir)/libtool

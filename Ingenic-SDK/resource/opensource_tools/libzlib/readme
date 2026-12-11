@@ -1,0 +1,10 @@
+# libzlib
+
+源码归档：`zlib-1.3.1.tar.gz`。执行 `./compile.sh` 构建静态库。
+
+许可证：zlib License，见源码包 LICENSE。
+
+源码包：`zlib-1.3.1.tar.gz`
+版本：`1.3.1`
+源码地址：https://gitee.com/mirrors/zlib/repository/archive/v1.3.1.tar.gz
+SHA256：`4208eb8a8ba5703831123b06c9bbadf780e678a9972eb00ecce57e6f87b30f36`

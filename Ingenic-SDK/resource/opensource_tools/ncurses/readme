@@ -1,0 +1,12 @@
+We provide automated script compilation. After the compilation is completed, the library will be generated in the install directory under the current path.
+
+sh complier-uclibc.sh
+
+or you want to deal yourself , see tar usage and complier usage
+usage:
+	tar -zxvf ncurses-6.1.tar.gz
+	cd ncurses-6.1
+    make -j32
+    make install
+
+许可证：ncurses 6.1 主体为 MIT 风格许可证，见源码包 COPYING。

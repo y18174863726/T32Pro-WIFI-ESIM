@@ -1,0 +1,3 @@
+#!/bin/sh
+insmod /lib/modules/z7682inf.ko switch_gpio=-1 int_gpio=79
+./usr/bin/link_listen &

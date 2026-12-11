@@ -1,0 +1,8 @@
+*.bin
+*.dump
+*.out
+actual_sensor.h
+tags
+/out
+libz_sensor.h
+*.patch

@@ -1,0 +1,10 @@
+# cJson
+
+源码归档：`cJSON-1.7.18.tar.gz`。需要设置 CMake `TOOLCHAIN_FILE` 后执行 `./compile.sh`。
+
+许可证：MIT，见源码包 LICENSE。
+
+源码包：`cJSON-1.7.18.tar.gz`
+版本：`1.7.18`
+源码地址：https://gitee.com/mirrors/cJSON/repository/archive/v1.7.18.tar.gz
+SHA256：`5af802bb697d42d8a383241c2000a74bc358562212595b53a3189b629bf77a9a`

@@ -1,0 +1,69 @@
+[cn]
+1. sample-Framesource-Inject-yuv.c
+程序说明：该程序实现非ISP输入数据的方式，后面通过绑定OSD、编码，实现OSD叠加和编码。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264码流文件。
+
+2. sample-GetFrame.c
+程序说明：该程序实现通过IMP_FrameSource_GetFrame函数获取非直通通道YUV数据功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成YUV数据。
+
+3. sample-I2d.c
+程序说明：该程序实现非直通通道YUV数据0°、90°、180°、270°、360°旋转及编码。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264码流文件。
+
+4. sample-MutiPro-GetFrame.c
+程序说明：该程序实现获取非直通通道多进程获取YUV数据功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等，并安装多进程驱动；直接运行程序，默认在/tmp目录下生成YUV数据。
+
+5. sample-SnapFrame.c
+程序说明：该程序实现通过IMP_FrameSource_SnapFrame函数获取非直通通道YUV数据功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成YUV数据。
+注意：保存YUV属于，需要外部分配。
+
+6. sample-GetFrame-joint.c
+程序说明：该程序实现通过IMP_FrameSource_GetFrame函数获取多通道拼接后YUV数据功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成YUV数据。
+
+7. sample-Framesource-joint.c
+程序说明：该程序实现多通道拼接后ISP出图和H264/H265编码出流，以及JPEG抓图的基础功能。
+使用方法：修改sample-common.h中，有关sensor信息、编码通道信息、码流存放信息等；直接运行程序，默认在/tmp目录下生成H264/H264/JPEG码流文件。
+
+8. sample-GetRawFrame.c
+程序说明：该程序通过IMP_FrameSource_GetFrame函数从sensor 0获取RAW16数据。
+使用方法：在sample-common.h中配置sensor信息后运行程序，默认抓取1帧并保存到/tmp/isp_snap0.raw。如需改变帧数，修改sample-GetRawFrame.c顶部的RAW_CAPTURE_FRAME_COUNT；多帧数据按抓取顺序连续写入同一文件。
+关键注意：获取RAW数据时一次只能获取一个sensor的，不支持并发获取多个sensor的raw数据；禁止在获取RAW数据时启动或者停止编码收帧。
+
+[en]
+1. sample-Framesource-Inject-yuv.c
+Program Description: This program implements the method of inputting data through non-ISP sources, and then realizes OSD overlay and encoding by binding OSD and encoding functions.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and H264 stream files will be generated in the /tmp directory by default.
+
+2. sample-GetFrame.c
+Program Description: This program implements the function of obtaining YUV data from non-pass-through channels.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and YUV data will be generated in the /tmp directory by default.
+
+3. sample-I2d.c
+Program Description: This program realizes 0°, 90°, 180°, 270°, and 360° rotation of YUV data from non-pass-through channels as well as encoding.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h; run the program directly, and H264 stream files will be generated in the /tmp directory by default.
+
+4. sample-MutiPro-GetFrame.c
+Program Description: This program implements the function of multi-process acquisition of YUV data from non-pass-through channels.
+Usage: Modify the sensor information, encoding channel information, and stream storage information in sample-common.h, and install the multi-process driver; run the program directly, and YUV data will be generated in the /tmp directory by default.
+
+5. sample-SnapFrame.c
+Program Description: This program implements the function of obtaining YUV data from non-pass-through channels via the IMP_FrameSource_SnapFrame function.
+Usage: Modify the sensor information, encoding channel information, stream storage information, etc., in sample-common.h; run the program directly, and YUV data will be generated in the /tmp directory by default.
+Note: For YUV data storage, external allocation is required.
+
+6. sample-GetFrame-joint.c
+Program Description: This program implements the function of obtaining YUV data after multi-channel concatenation through the IMP_FrameSource_GetFrame function.
+Usage method: Modify the relevant sensor information, encoding channel information, code stream storage information, etc. in sample-common.h; Run the program directly, and by default, YUV data will be generated in the /tmp directory.
+
+7. sample-Framesource-joint.c
+Program Description: This program implements the basic functions of ISP image output and H264/H265 encoded output after multi-channel splicing, as well as JPEG capture.
+Usage method: Modify the relevant sensor information, encoding channel information, code stream storage information, etc. in sample-common.h; Run the program directly, and by default, H264/H264/JPEG bitstream files will be generated in the /tmp directory.
+
+8. sample-GetRawFrame.c
+Program Description: This program obtains RAW16 data from sensor 0 through IMP_FrameSource_GetFrame.
+Usage: Configure the sensor in sample-common.h and run the program. By default, it captures one frame to /tmp/isp_snap0.raw. Change RAW_CAPTURE_FRAME_COUNT near the top of sample-GetFrame.c to change the number of frames; multiple frames are written consecutively to the same file in capture order.
+Key Note: When acquiring RAW data, only one sensor can be accessed at a time. Concurrent access to RAW data from multiple sensors is not supported. It is prohibited to start or stop encoding frame reception while acquiring RAW data.

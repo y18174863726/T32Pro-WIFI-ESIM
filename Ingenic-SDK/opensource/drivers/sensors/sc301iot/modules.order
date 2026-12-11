@@ -1,0 +1,4 @@
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc301iot/sensor_sc301iot_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc301iot/sensor_sc301iots1_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc301iot/sensor_sc301iots2_PRJ009.ko
+kernel//home_a/ingenic/isvp_t32p/opensource/drivers/sensors/sc301iot/sensor_sc301iots3_PRJ009.ko

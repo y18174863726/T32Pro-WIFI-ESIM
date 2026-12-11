@@ -1,0 +1,46 @@
+#!/bin/sh
+if [ ${FLASH_TYPE} = NAND ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	if [ -f /lib/modules/nand_ecc.ko ]; then
+		insmod /lib/modules/nand_ecc.ko
+	fi
+	if [ -f /lib/modules/nand_ids.ko ]; then
+		insmod /lib/modules/nand_ids.ko
+	fi
+	if [ -f /lib/modules/nand.ko ]; then
+		insmod /lib/modules/nand.ko
+	fi
+fi
+
+if [ -f /lib/modules/jz_sfc.ko ]; then
+    insmod /lib/modules/jz_sfc.ko
+fi
+
+if [ ${FLASH_TYPE} = NOR ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	if [ -f /lib/modules/zlib_deflate.ko ]; then
+		insmod /lib/modules/zlib_deflate.ko
+	fi
+	if [ -f /lib/modules/jffs2.ko ]; then
+		insmod /lib/modules/jffs2.ko
+	fi
+	if [ -f /lib/modules/squashfs.ko ]; then
+		insmod /lib/modules/squashfs.ko
+	fi
+fi
+
+if [ ${FLASH_TYPE} = NAND ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	if [ -f /lib/modules/ubi.ko ]; then
+		if [ ${FLASH_TYPE} = NAND ]; then
+			insmod /lib/modules/ubi.ko mtd=/dev/mtd5 mtd=/dev/mtd6
+		fi
+		if [ ${FLASH_TYPE} = NOR_NAND ]; then
+			insmod /lib/modules/ubi.ko mtd=/dev/mtd8 mtd=/dev/mtd9 mtd=/dev/mtd10 mtd=/dev/mtd11
+		fi
+	fi
+	if [ -f /lib/modules/lzo.ko ]; then
+		insmod /lib/modules/lzo.ko
+	fi
+	if [ -f /lib/modules/ubifs.ko ]; then
+		insmod /lib/modules/ubifs.ko
+	fi
+fi
+

@@ -1,0 +1,22 @@
+#!/bin/sh
+#insmod /lib/modules/aic8800_netdrv.ko
+# c 代表字符设备，1 是主设备号，9 是次设备号
+mknod /dev/urandom c 1 9
+# 赋予读写权限
+chmod 666 /dev/urandom
+rm /dev/random
+ln -s /dev/urandom /dev/random
+ls -l /dev/random
+
+gpiotool C 2 8ma func0
+gpiotool C 3 4ma func0
+gpiotool C 4 4ma func0
+gpiotool C 5 4ma func0
+gpiotool C 6 4ma func0
+gpiotool C 7 4ma func0
+gpiotool B 9 out1
+insmod /lib/modules/aic8800_bsp.ko
+insmod /lib/modules/aic8800_fdrv.ko
+
+
+

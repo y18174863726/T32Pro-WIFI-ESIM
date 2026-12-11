@@ -1,0 +1,280 @@
+#!/bin/sh
+
+bootup_timer start >> /tmp/bootup_time
+
+# Set Global Environment
+export PATH=/system/bin:/bin:/sbin:/usr/bin:/usr/sbin
+export LD_LIBRARY_PATH=/system/lib:/usr/lib
+
+# Set transfer mode with MCU Environment (IIC or UART)
+export TRANSFER_MODE=
+
+# Set Product mode with camera Environment (SUIT or SINGLE)
+export PRODUCT_MODE=
+
+# Set callback script path Environment (default /usr/bin/shutdown.sh)
+export CALLBACK_SCRIPT=
+
+# Set Sensor Environment
+export SENSOR=
+
+# Set SOC Type Environment
+export SOC_TYPE=
+
+# Set FLASH Type Environment
+export FLASH_TYPE=
+
+bootup_timer prog_run >> /tmp/bootup_time
+
+#imp_sync_server &
+echo "" >> /etc/profile
+echo "# Set transfer mode ENV" >> /etc/profile
+echo "export TRANSFER_MODE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set product mode ENV" >> /etc/profile
+echo "export PRODUCT_MODE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set callback script path Environment (default /usr/bin/shutdown.sh)" >> /etc/profile
+echo "export CALLBACK_SCRIPT=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set Sensor Environment" >> /etc/profile
+echo "export SENSOR=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set SOC Type Environment" >> /etc/profile
+echo "export SOC_TYPE=" >> /etc/profile
+
+echo "" >> /etc/profile
+echo "# Set FLASH Type Environment" >> /etc/profile
+echo "export FLASH_TYPE=" >> /etc/profile
+
+hostname -F /etc/hostname
+
+# Set mdev
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+/sbin/mdev -s #&& echo "mdev is ok......"
+
+# networking
+ifconfig lo up &
+
+# mount jffs2 rw partition
+insmod_sfc
+#sample-Encoder-jpeg
+sample-deinit-stop-stream &
+if [ ${FLASH_TYPE} = NOR ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	mount -t jffs2 /dev/mtdblock6 /config
+
+	# Format config patition if it is invalid
+	if [ ! -f /config/.tag ]; then
+		echo "Format config partition..."
+		umount -f /config
+		flash_eraseall /dev/mtd6
+		mount -t jffs2 /dev/mtdblock6 /config
+		cd /config
+		cp -r /config_bak/* .
+		touch .tag
+		cd /
+		echo "Done"
+	fi
+else
+	ubiattach /dev/ubi_ctrl -m 6
+        ubinfo -a /dev/ubi1_0
+        if [ $? -ne 0 ]; then
+		echo "###############first boot"
+		ubidetach -m 6
+		ubiformat /dev/mtd6 -y
+		ubiattach /dev/ubi_ctrl -m 6
+                ubimkvol /dev/ubi1 -N config -m
+	else
+		echo "###############second boot"
+        fi
+	mount -t ubifs /dev/ubi1_0 /config
+	if [ ! -f /config/.tag ]; then
+		cd /config
+                cp -r /config_bak/* .
+                touch .tag
+                cd /
+                echo "Done"
+        fi
+fi
+
+#if [ ! -s /config/hecsion.data ]; then
+#        cp /etc/hecsion.data /config/hecsion.data
+#        chmod 777 /config/hecsion.data
+#fi
+
+#if [ ! -s /config/hler.ini ]; then
+#        cp /etc/hler.ini /config/hler.ini
+#        chmod 777 /config/hler.ini
+#fi
+
+if [ ${FLASH_TYPE} = NOR ] || [ ${FLASH_TYPE} = NOR_NAND ]; then
+	mount -t squashfs /dev/mtdblock5 /system
+else
+	mount -t ubifs /dev/ubi0_0 /system -r
+fi
+if [ $? -ne 0 ]; then
+    echo "mount system failed"
+    #recovery
+fi
+insmod /lib/tnpu.ko
+#/system/bin/sample-sdk-Encoder-video &
+echo 100 > /proc/sys/vm/swappiness
+echo 16777216 > /sys/block/zram0/disksize
+mkswap /dev/zram0
+swapon /dev/zram0
+
+
+
+bootup_timer all_done >> /tmp/bootup_time
+
+#gpiotool B 13 out1
+gpiotool B 15 out0
+#gpiotool B 31 out0
+gpiotool C 2 2ma up input
+gpiotool C 3 2ma up input
+gpiotool C 4 2ma up input
+gpiotool C 5 2ma up input
+gpiotool C 6 2ma up input
+gpiotool C 7 2ma up input
+#new
+#new
+# PB 09 output 1
+#devmem 0x10011018 32 0x200
+#devmem 0x10011024 32 0x200
+#devmem 0x10011038 32 0x200
+#devmem 0x10011044 32 0x200
+#new
+#devmem 0x10000020 32 0xF7F9EFFF
+#devmem 0x10000028 32 0xEB3B
+#devmem 0x100000C4 32 0xFFFF7807
+#new
+#PB 13 output 1
+#devmem 0x10011018 32 0x2000
+#devmem 0x10011024 32 0x2000
+#devmem 0x10011038 32 0x2000
+#devmem 0x10011044 32 0x2000
+
+#insmod_usb
+
+insmod_mmc
+dmesg >>/tmp/log.txt
+
+gpiotool B 31 input
+
+#if [ ! -d /config/otg ]; then
+#echo "enter 4g"
+#mkdir -p /etc/ESIM
+#gpiotool B 15 out1
+#gpiotool B 11 out1
+#insmod_usb_4g	
+#else
+#echo "enter otg"
+#fi
+
+bootup_timer insmod_mmc >> /tmp/bootup_time
+#start copy sn to config
+if [ ! -s /config/webrtc_serno_file.ini ]; then
+        cp /etc/webrtc_serno_file.ini /config/webrtc_serno_file.ini
+        chmod 777 /config/webrtc_serno_file.ini
+fi
+#insmod_usb
+if [ -d /config/test ]; then
+	echo "start test"
+elif [ -d /config/adb ]; then
+	hler_daemon &
+else
+	echo "start adb"
+fi
+
+#sleep 2
+for i in 1 2 3; do
+	if [ ! -d /tmp/mnt/sdcard ]; then
+		echo "/tmp/mnt/sdcard is not exit, so sleep 1s $i"
+		sleep 1
+	else
+		echo "/tmp/mnt/sdcard is found"
+		if [ ! -d /tmp/mnt/sdcard/M1/Videos ]; then
+        		mkdir -p /tmp/mnt/sdcard/M1/Videos/subVideos/
+		fi
+		if [ ! -d /tmp/mnt/sdcard/M1/Audios ]; then
+                        mkdir -p /tmp/mnt/sdcard/M1/Audios
+                fi
+		if [ ! -d /tmp/mnt/sdcard/M1/Photos ]; then
+                        mkdir -p /tmp/mnt/sdcard/M1/Photos
+                fi
+		if [ ! -d /tmp/mnt/sdcard/M1/Thumbnails ]; then
+                        mkdir -p /tmp/mnt/sdcard/M1/Thumbnails
+                fi
+		#if [ ! -d /tmp/mnt/sdcard/M1/GB28181 ]; then
+                #        mkdir -p /tmp/mnt/sdcard/M1/GB28181
+                #fi
+		break
+	fi
+done
+
+if [ ! -d /config/IConfig ]; then
+	mkdir -p /config/IConfig
+	sleep 1
+fi
+
+##gb28181
+#if [ ! -s /tmp/mnt/sdcard/M1/GB28181/gb28181.ini ]; then
+#        cp /etc/gb28181.ini /tmp/mnt/sdcard/M1/GB28181/gb28181.ini
+#        chmod 777 /tmp/mnt/sdcard/M1/GB28181/gb28181.ini
+#fi
+#gb28181
+
+if [ ! -s /config/IConfig/wpa_supplicant.conf ]; then
+	if [ ! -d /config/IConfig ]; then
+	echo "mkdir /config/IConfig retry"
+	sleep 1
+	mkdir -p /config/IConfig
+	fi
+	cp /etc/wpa_supplicant.conf /config/IConfig/wpa_supplicant.conf
+	chmod 777 /config/IConfig/wpa_supplicant.conf
+fi
+
+if [ ! -s /config/IConfig/wpa_supplicant_p2p.conf ]; then
+        if [ ! -d /config/IConfig ]; then
+        echo "mkdir /config/IConfig retry"
+        sleep 1
+        mkdir -p /config/IConfig
+        fi
+        cp /etc/wpa_supplicant_p2p.conf /config/IConfig/wpa_supplicant_p2p.conf
+        chmod 777 /config/IConfig/wpa_supplicant_p2p.conf
+fi
+
+if [ ! -s /config/IConfig/udhcpd.conf ]; then
+        cp /etc/udhcpd.conf /config/IConfig/udhcpd.conf
+        chmod 777 /config/IConfig/udhcpd.conf
+fi
+
+if [ ! -s /config/app_init.sh ]; then
+	cp /etc/app_init.sh /config/app_init.sh
+	chmod 777 /config/app_init.sh
+fi
+
+if [ ! -f /tmp/mnt/sdcard/upgrade.zip ]; then
+    if [ -f /tmp/mnt/sdcard/recovery.bin ]; then
+        echo "update recovery start"
+        #flashcp /tmp/mnt/sdcard/recovery.bin /dev/mtd4
+        #if [ $? -ne 0 ]; then
+        #    echo "update recovery failed."
+        #else
+           # sync
+	    rm -rf /tmp/mnt/sdcard/recovery.bin
+	    rm -rf /tmp/mnt/sdcard/update.zip
+    	    echo "update recovery done"
+        #fi
+    fi
+fi
+
+if [ -f /config/app_init.sh ]; then
+    /config/app_init.sh &
+fi
+
+

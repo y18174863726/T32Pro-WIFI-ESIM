@@ -1,0 +1,1 @@
+cmd_/home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx681/sensor_imx681_PRJ009.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx681/sensor_imx681_PRJ009.o /home_a/ingenic/isvp_t32p/opensource/drivers/sensors/imx681/PRJ009/imx681.o 

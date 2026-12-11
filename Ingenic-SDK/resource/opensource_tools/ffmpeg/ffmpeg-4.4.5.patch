@@ -1,0 +1,42 @@
+--- a/libavutil/mips/cpu.c
++++ b/libavutil/mips/cpu.c
+@@ -23,7 +23,9 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#if HAVE_GETAUXVAL
+ #include <sys/auxv.h>
++#endif
+ #include "asmdefs.h"
+ #include "libavutil/avstring.h"
+ #endif
+@@ -34,7 +36,11 @@
+ 
+ static int cpucfg_available(void)
+ {
++#if HAVE_GETAUXVAL
+     return getauxval(AT_HWCAP) & HWCAP_LOONGSON_CPUCFG;
++#else
++    return 0;
++#endif
+ }
+ 
+ /* Most toolchains have no CPUCFG support yet */
+--- a/configure
++++ b/configure
+@@ -2210,6 +2210,7 @@
+     CommandLineToArgvW
+     fcntl
+     getaddrinfo
++    getauxval
+     gethrtime
+     getopt
+     GetModuleHandle
+@@ -6115,6 +6116,7 @@
+ check_lib   clock_gettime time.h clock_gettime || check_lib clock_gettime time.h clock_gettime -lrt
+ check_func  fcntl
+ check_func  fork
++check_func_headers sys/auxv.h getauxval
+ check_func  gethrtime
+ check_func  getopt
+ check_func  getrusage

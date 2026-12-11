@@ -1,0 +1,48 @@
+make_tag 是独立的 tag 打包工具，编译完全依赖 ./configure 脚本。
+详细用法请执行 ./configure --help 查看支持的选项和说明。
+英文版请见 README_EN。
+
+#设备中只有一颗摄像头，例如搭配 GC2063。
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor_num=1 --i2c_num=1
+
+#设备中只有两颗摄像头，例如搭配 GC2063、GC2063s1。
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor1=gc2063s1 --sensor_num=2 --i2c_num=1
+
+#如果需要多套效果 IQ，例如 gc2063 对应 gc2063-RRJ007-1.bin、gc2063-RRJ007-2.bin、gc2063-RRJ007-3.bin、gc2063-RRJ007-4.bin，可以这样指定。
+./configure --soc=PRJ007ZN --flash=NOR --sensor0=gc2063 --sensor_num=1 --i2c_num=1 --s0iq0=gc2063-RRJ007-1.bin --s0iq1=gc2063-RRJ007-2.bin --s0iq2=gc2063-RRJ007-3.bin --s0iq3=gc2063-RRJ007-4.bin
+
+#设备中有 3 颗摄像头且都是 gc2063，顺序应为 gc2063、gc2063s1、gc2063s2。
+#gc2063 是第一颗，gc2063s1 是第二颗，gc2063s2 是第三颗。
+
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 -sensor1=gc2063s1 -sensor2=gc2063s2 --sensor_num=3 --i2c_num=2
+
+#设备中有 4 颗摄像头且都是 gc2063，顺序应为 gc2063、gc2063s1、gc2063s2、gc2063s3。
+#gc2063 是第一颗，gc2063s1 是第二颗，gc2063s2 是第三颗，gc2063s3 是第四颗。
+./configure --soc=PRJ007ZN --flash=NOR -sensor0=gc2063 -sensor1=gc2063s1 -sensor2=gc2063s2  -sensor3=gc2063s3 --sensor_num=4 --i2c_num=2
+
+#hvflip 使用方法：在 tag_generator/build_tag_<soc>.sh 的 ENVINFO 里(senv;...;eenv; 之间)
+#添加 tag env 字段 hvflip_mode_s<N>，然后正常执行 ./configure。<N> 为 sensor 序号(0 ~ 3)，
+#与 --sensorN 的顺序一致。
+#	0 = 正常(默认)	1 = 左右翻转	2 = 上下翻转	3 = 左右+上下翻转
+#例如对 sensor0 做左右+上下翻转：
+#	ENVINFO="senv;[HW];...;sensor_num=${SENSOR_NUM};i2c_num=${I2C_NUM};hvflip_mode_s0=3;eenv;"
+#取值超出 0 ~ 3，或该 sensor 没有实现 set_hvflip_common，启动时会打印提示并回退为 0(正常)。
+#大核 isp 会继承此配置。
+#详见 riscv/riscv_project_PRJ009/doc/T32 RISC-V调试使用指南.pdf 中的"设置 sensor hvflip"。
+
+#ldc 使用方法，默认关闭(仅 PRJ009)：
+#	1. 打开 tag_generator/tag_generator.h 中的开关：
+#		#define LDC_ENABLE	1
+#	2. 把 LDC 表放到 sensor_ldc_bin/ 目录，命名为 <sensor>-ldc-lut.bin，
+#	   <sensor> 为 configure 传入的 sensor 名。
+#	3. 正常执行 ./configure，生成的 tag.bin 即带上 LDC 表。
+#示例 (--sensor0=sc431hai)：
+#	cp sc431hai-ldc-lut.bin sensor_ldc_bin/
+#	./configure --soc=PRJ009VN --flash=NOR --sensor0=sc431hai --sensor_num=1 --i2c_num=1
+#注意：带上 LDC 表后 tag.bin 会变大。若超出 CMDLINE 中 mtdparts 声明的 (tag) 分区，编译会告警
+#tag payload 超出分区大小。PRJ009VN/NOR 在 1 ~ 2 个 sensor 时 tag 自身为 452608 字节，512K(tag)
+#分区留给压缩后 LDC 表的余量只有约 70K。此时加大 mtdparts 的 (tag) 分区，例如：
+#	256K(boot),512K(tag)	(修改前)
+#	256K(boot),728K(tag)	(修改后，二者取其一)
+#	256K(boot),1M(tag)	(修改后，二者取其一)
+#BOOTINFO 中 kernel 的偏移要同步后移，因为 kernel 偏移 = boot 大小 + tag 大小。

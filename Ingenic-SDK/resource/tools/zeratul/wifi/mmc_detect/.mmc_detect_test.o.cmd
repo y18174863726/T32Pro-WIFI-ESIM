@@ -1,0 +1,1 @@
+cmd_/home/xxzhang/zeratul-t41/os/drivers/wifi/mmc_detect/mmc_detect_test.o := mips-linux-gnu-ld  -m elf32ltsmip   -r -o /home/xxzhang/zeratul-t41/os/drivers/wifi/mmc_detect/mmc_detect_test.o /home/xxzhang/zeratul-t41/os/drivers/wifi/mmc_detect/mmc_detect.o 
